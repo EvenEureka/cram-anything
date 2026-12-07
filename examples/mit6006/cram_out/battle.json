@@ -1,0 +1,99 @@
+{
+ "started": "2026-12-06T23:51:49",
+ "hearts": 4,
+ "combo": 2,
+ "best_combo": 2,
+ "xp": 421,
+ "bosses": {
+  "L3": {
+   "name": "The Sorting Hydra",
+   "hp": 0
+  },
+  "L5": {
+   "name": "Lord of Linear Time",
+   "hp": 0
+  }
+ },
+ "log": [
+  {
+   "boss": "L3",
+   "q": "What does it mean for a sort to be in place?",
+   "result": "right",
+   "src": [
+    "L3 p2"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L3",
+   "q": "What recurrence does merge sort satisfy and what does it solve to?",
+   "result": "right",
+   "src": [
+    "L3 p5"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L3",
+   "q": "Why does selection sort run in Theta(n^2)? Give the recurrence.",
+   "result": "partial",
+   "src": [
+    "L3 p3"
+   ],
+   "dmg": 17,
+   "crit": false
+  },
+  {
+   "boss": "L3",
+   "q": "Which of insertion/selection sort is stable, and why is permutation sort Omega(n! n)?",
+   "result": "right",
+   "src": [
+    "L3 p2"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L5",
+   "q": "Why is counting sort stable and what is its running time?",
+   "result": "right",
+   "src": [
+    "L5 p3"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L5",
+   "q": "In radix sort, which digit do you sort first, and why does the order matter?",
+   "result": "wrong",
+   "src": [
+    "L5 p3"
+   ],
+   "dmg": 0,
+   "crit": false
+  },
+  {
+   "boss": "L5",
+   "q": "Why is merge sort optimal in the comparison model?",
+   "result": "right",
+   "src": [
+    "L5 p2"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L5",
+   "q": "Keys are below n^3. How long does radix sort take and why?",
+   "result": "right",
+   "src": [
+    "L5 p4"
+   ],
+   "dmg": 34,
+   "crit": false
+  }
+ ]
+}

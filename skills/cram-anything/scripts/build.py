@@ -92,7 +92,9 @@ def page_fill(page, strips=24):
     """Mean over vertical strips of how far down the content reaches."""
     r = page.rect
     blocks = [b for b in page.get_text("blocks") if b[4].strip()] if page.get_text("blocks") else []
-    blocks += [(d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1, "x") for d in page.get_drawings()]
+    # A drawing that covers the page is its background (dark and pastel themes), not content.
+    blocks += [(d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1, "x") for d in page.get_drawings()
+               if d["rect"].height < 0.9 * r.height]
     if not blocks:
         return 0.0
     top = min(b[1] for b in blocks)
@@ -128,12 +130,12 @@ def cmd_cheatsheet(args):
     pdf = src.with_suffix(".pdf")
 
     def measure(size):
-        compile_typ(src, pdf, {"size": f"{size:.2f}"})
+        compile_typ(src, pdf, {"size": f"{size:.2f}", **({"theme": args.theme} if args.theme else {})})
         with pymupdf.open(pdf) as doc:
             return len(doc), page_fill(doc[-1])
 
     # Largest font size that still fits the page limit.
-    lo, hi = MIN_SIZE, MAX_SIZE
+    lo, hi = MIN_SIZE, args.max_size
     n, fill = measure(hi)
     if n > args.pages:
         n_lo, _ = measure(lo)
@@ -497,6 +499,8 @@ def main():
     c = sub.add_parser("cheatsheet")
     c.add_argument("file")
     c.add_argument("--pages", type=int, default=2, help="page limit (2 = one sheet, both sides)")
+    c.add_argument("--max-size", type=float, default=MAX_SIZE, help="largest font size to try, in pt")
+    c.add_argument("--theme", choices=["classic", "pastel", "dark"], help="colour theme; overrides the one in the file")
     c.set_defaults(fn=cmd_cheatsheet)
     e = sub.add_parser("exam")
     e.add_argument("file")
@@ -518,6 +522,8 @@ def main():
     pl.add_argument("--max-minutes", type=int, default=300, help="most study minutes allowed on one day")
     pl.set_defaults(fn=cmd_plan)
     args = ap.parse_args()
+    if not Path(args.file).exists():
+        sys.exit(f"{args.file} not found. Run this from the folder that holds cram_out/, or give the full path.")
     args.fn(args)
 
 

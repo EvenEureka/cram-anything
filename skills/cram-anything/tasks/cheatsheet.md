@@ -22,6 +22,13 @@ What earns space, in this order:
 4. One short worked example per procedure (`#example`), with real numbers.
 5. Step lists for algorithms and proof templates.
 
+Two extras:
+
+- `#mnemonic[...]`: a memory hook you invent for a list that is hard to hold
+  (acronym, rhyme, 口诀). At most one per topic; cite the page of the facts.
+- Themes: add `theme: "pastel"` or `theme: "dark"` to `cheatsheet.with(...)`,
+  or pass `--theme dark` to the build. Default `classic` prints best.
+
 Leave out motivation, history, derivations the student will not reproduce, and
 anything they already know cold. Write fragments, not sentences. Order topics
 the way the course does. Use the language of the materials (`lang: "zh"` for

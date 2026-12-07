@@ -11,7 +11,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) [![Stars](https://img.shields.io/github/stars/EvenEureka/cram-anything?style=flat-square&color=f59e0b)](https://github.com/EvenEureka/cram-anything/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-8b5cf6?style=flat-square)](skills/cram-anything/SKILL.md) [![Typst](https://img.shields.io/badge/Layout-Typst-239dad?style=flat-square)](https://typst.app) [![No server](https://img.shields.io/badge/Server-none-10b981?style=flat-square)](#-how-it-works) [![No API key](https://img.shields.io/badge/Extra_API_key-none-10b981?style=flat-square)](#-how-it-works) [![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 
-[Features](#-key-features) · [Gallery](#-what-you-get) · [Get Started](#-get-started) · [Ten Things to Say](#-ten-things-to-say) · [How It Works](#-how-it-works) · [Examples](#-examples) · [Roadmap](#%EF%B8%8F-roadmap)
+[Features](#-key-features) · [Gallery](#-what-you-get) · [Fun Modes](#-make-it-fun) · [Get Started](#-get-started) · [Ten Things to Say](#-ten-things-to-say) · [How It Works](#-how-it-works) · [Examples](#-examples) · [Roadmap](#%EF%B8%8F-roadmap)
 
 </div>
 
@@ -25,6 +25,7 @@
 
 ### 📰 News
 
+- **2026-12-06** 🎮 v1.1: boss battle with a shareable card, panic mode, tutor personas, cheatsheet themes.
 - **2026-12-06** 🎓 Cram-Anything is released: ten study tasks in one skill, with examples in English and Chinese.
 
 ## ✨ Key Features
@@ -35,6 +36,7 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
 - **Every line cited to the page** — Each block, question, card and map node carries a tag like `[L3 p2]`. The build fails on a citation that points at a page that does not exist.
 - **Ten study tasks, one skill** — Cheatsheet, mock exam, flashcards, notes, mind map, study plan, grading, mistake log, quiz and tutoring share one set of page-tagged sources.
 - **A loop that follows your mistakes** — Answers are graded and logged. The weakest pages drive the next re-drill sheet, and a mistake answered right leaves the log.
+- **Studying that is fun to finish** — A boss battle with hearts, combos and a card to share; a panic mode for the last hours; six tutor voices from gentle to roasting.
 - **Whole courses, not just a chapter** — A 16-deck, 1,427-slide course becomes a two-page sheet through parallel per-lecture digests.
 - **Nothing to host** — One folder of instructions and four small scripts. No server, no vector database, no extra API key: the model is the agent you already use.
 
@@ -52,6 +54,23 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
     <td width="33%" align="center"><img src="docs/img/tile_mistakes_en.png" alt="Mistake log"><br><b>✅ Mistake log</b><br><sub>What went wrong, and where to look</sub></td>
   </tr>
 </table>
+
+## 🎮 Make It Fun
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_battle_en.png" alt="⚔️ Boss battle"><br><b>⚔️ Boss battle</b><br><sub>Each lecture is a boss. Finish with a card to share</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_panic_en.png" alt="🚨 Panic mode"><br><b>🚨 Panic mode</b><br><sub>Hours left: memorise, glance, let go</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_dark_en.png" alt="🎨 Themes"><br><b>🎨 Themes</b><br><sub>Classic, pastel and dark</sub></td>
+  </tr>
+</table>
+
+| You say | What happens |
+|---|---|
+| "Boss battle on lectures 3 and 5" | Each lecture is a boss with 100 HP and you have five hearts. Right answers hit, three in a row start critical hits, wrong answers cost a heart. A script keeps the score, and you finish with `battle_card.png`. |
+| "My exam is in 90 minutes" | One page in four zones: **memorise now**, **glance at**, **last check**, and **let go**: the topics you are told to stop worrying about. |
+| "Roast me" / "Be strict" / "Be gentle" | Six tutor voices: strict professor, roasting senior, gentle TA, Socrates, hype coach, confused classmate. The facts and page citations stay the same. |
+| "Dark theme" / "Add mnemonics" | `--theme dark` or `pastel` for the cheatsheet, and memory hooks for the lists that will not stay in your head. |
 
 ## 🚀 Get Started
 
@@ -186,6 +205,7 @@ The graded answers in the examples are simulated, to show the mistake log.
 - [x] Cheatsheet, mock exam, flashcards
 - [x] Notes, mind map, study plan
 - [x] Grading, mistake log, re-drill
+- [x] Boss battle, panic mode, tutor personas, themes
 - [ ] Past-paper mode: learn the question style from old exams
 - [ ] Figures on the cheatsheet, cropped from the slides
 - [ ] One-command install

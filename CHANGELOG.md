@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (2026-12-06)
+
+Studying that is fun to finish.
+
+- **Boss battle**: each lecture is a boss with 100 HP, you have five hearts. `game.py` keeps hearts, combos, critical hits and XP, and renders `battle_card.png` to share. Answers also land in the mistake log.
+- **Panic mode**: a one-page sheet for the last hours in four zones: memorise now, glance at, last check, let go.
+- **Tutor personas**: strict professor, roasting senior, gentle TA, Socrates, hype coach, confused classmate. Same facts and citations, another voice.
+- **Cheatsheet themes**: `classic`, `pastel`, `dark` (`--theme`), and a `#mnemonic` block for memory hooks.
+- **Fixes**: citations no longer break across lines; zone and topic headers stay with their first item; `CRAM_FONTS` adds font folders; clearer error when a file is not found.
+
 ## 1.0.0 (2026-12-06)
 
 First release. One agent skill, ten study tasks, all working from your own course materials and cited to the page.

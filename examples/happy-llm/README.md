@@ -25,3 +25,5 @@ python skills/cram-anything/scripts/extract.py <四个章节文件所在目录> 
 ```bash
 python skills/cram-anything/scripts/build.py cheatsheet cram_out/cheatsheet.typ --pages 1
 ```
+
+好玩的模式：`cram_out/battle_card.png` 是一场**模拟**的 Boss 战的战报（对战状态在 `battle.json`）；`cram_out/panic.pdf` 是“考前一小时”小抄；`sheet_dark.pdf` 和 `sheet_pastel.pdf` 是同一张小抄的深色和柔和主题。

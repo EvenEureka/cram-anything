@@ -11,7 +11,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) [![Stars](https://img.shields.io/github/stars/EvenEureka/cram-anything?style=flat-square&color=f59e0b)](https://github.com/EvenEureka/cram-anything/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-8b5cf6?style=flat-square)](skills/cram-anything/SKILL.md) [![Typst](https://img.shields.io/badge/排版-Typst-239dad?style=flat-square)](https://typst.app) [![No server](https://img.shields.io/badge/服务器-不需要-10b981?style=flat-square)](#-工作原理) [![No API key](https://img.shields.io/badge/额外_API_key-不需要-10b981?style=flat-square)](#-工作原理) [![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 
-[核心特性](#-核心特性) · [产出一览](#-产出一览) · [快速开始](#-快速开始) · [十句话](#-十句话十件事) · [工作原理](#-工作原理) · [示例](#-示例) · [路线图](#%EF%B8%8F-路线图)
+[核心特性](#-核心特性) · [产出一览](#-产出一览) · [好玩的模式](#-好玩的模式) · [快速开始](#-快速开始) · [十句话](#-十句话十件事) · [工作原理](#-工作原理) · [示例](#-示例) · [路线图](#%EF%B8%8F-路线图)
 
 </div>
 
@@ -25,6 +25,7 @@
 
 ### 📰 动态
 
+- **2026-12-06** 🎮 v1.1：带战报的 Boss 战、临时抱佛脚模式、老师人设、小抄主题。
 - **2026-12-06** 🎓 Cram-Anything 发布：一个技能做十件备考的事，附中英文示例。
 
 ## ✨ 核心特性
@@ -35,6 +36,7 @@ Cram-Anything 把你已经在用的编程智能体变成一位只读你自己课
 - **每一行都标出处** — 每个知识块、每道题、每张卡片、每个导图节点都带 `[L3 p2]` 这样的标记。引用指向不存在的页码时，构建直接失败。
 - **一个技能，十件事** — 小抄、模拟卷、闪卡、笔记、思维导图、复习计划、批改、错题本、抽问、讲解，共用同一份带页码的课件文字。
 - **跟着错题走的闭环** — 每次作答都被批改并记录。最薄弱的页决定下一份重练卷考什么，做对的错题自动从错题本里划掉。
+- **学起来有意思** — 带血量、连击和战报的 Boss 战；只剩几小时用的临时抱佛脚模式；从温柔到毒舌的六种老师人设。
 - **整门课，不只是一章** — 16 讲、1427 页的课，通过分讲并行摘要压成两页小抄。
 - **什么都不用部署** — 一个说明文件夹加四个小脚本。不需要服务器，不需要向量数据库，不需要额外的 API key：模型就是你正在用的那个智能体。
 
@@ -52,6 +54,23 @@ Cram-Anything 把你已经在用的编程智能体变成一位只读你自己课
     <td width="33%" align="center"><img src="docs/img/tile_mistakes_zh.png" alt="错题本"><br><b>✅ 错题本</b><br><sub>错在哪，该回看哪</sub></td>
   </tr>
 </table>
+
+## 🎮 好玩的模式
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_battle_zh.png" alt="⚔️ Boss 战"><br><b>⚔️ Boss 战</b><br><sub>每一讲是一个 Boss，打完得到一张可分享的战报</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_panic_zh.png" alt="🚨 临时抱佛脚"><br><b>🚨 临时抱佛脚</b><br><sub>只剩几小时：背什么、看什么、放弃什么</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_dark_zh.png" alt="🎨 主题"><br><b>🎨 主题</b><br><sub>经典、柔和、深色三种</sub></td>
+  </tr>
+</table>
+
+| 你说 | 会发生什么 |
+|---|---|
+| “第 3、5 讲打 Boss 战” | 每一讲是一个 100 血的 Boss，你有五颗心。答对造成伤害，连对三题后触发暴击，答错掉一颗心。分数由脚本记，打完得到 `battle_card.png` 战报。 |
+| “还有 90 分钟就考试了” | 一页纸分四个区：**现在背下来**、**看一眼**、**最后自测**，以及**放弃**：明确告诉你哪些内容别再纠结。 |
+| “毒舌一点”“严格一点”“温柔一点” | 六种老师人设：严师、毒舌学长、温柔助教、苏格拉底、热血教练、杠精同学。事实和页码出处不变。 |
+| “换深色主题”“加点口诀” | 小抄可用 `--theme dark` 或 `pastel`；记不住的清单配上口诀。 |
 
 ## 🚀 快速开始
 
@@ -186,6 +205,7 @@ pip install typst pymupdf python-pptx
 - [x] 小抄、模拟卷、闪卡
 - [x] 笔记、思维导图、复习计划
 - [x] 批改、错题本、错题重练
+- [x] Boss 战、临时抱佛脚、老师人设、主题
 - [ ] 真题模式：从往年试卷学习出题风格
 - [ ] 小抄上放图：从 slides 里裁出来
 - [ ] 一条命令安装

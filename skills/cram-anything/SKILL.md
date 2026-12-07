@@ -11,7 +11,8 @@ description: >
   "flashcards", "study notes", "mind map", "study plan", "quiz me", "grade my
   answers", "explain lecture 5", "help me with this problem", "期末复习",
   "做小抄", "出模拟卷", "整理笔记", "思维导图", "复习计划", "错题本", "抽问我",
-  "讲给我听", "这道题不会", or points at a folder of course materials.
+  "讲给我听", "这道题不会", "boss battle", "Boss 战", "exam tomorrow", "临时抱佛脚",
+  "roast me", or points at a folder of course materials.
 ---
 
 # Cram-Anything
@@ -33,7 +34,10 @@ skill's directory (`${CLAUDE_SKILL_DIR}`).
 | A schedule up to the exam | `SKILL/tasks/plan.md` | `plan.md`, `plan.ics` |
 | Their answers graded, mistakes tracked | `SKILL/tasks/grade.md` | `mistakes.md`, `weak.pdf` |
 | To be quizzed in the chat | `SKILL/tasks/quiz.md` | a score and what to restudy |
+| The quiz as a game ("boss battle", "Boss 战") | `SKILL/tasks/battle.md` | `battle_card.png` to share |
+| Help with hours left ("exam tomorrow", "临时抱佛脚") | `SKILL/tasks/panic.md` | `panic.pdf`: memorise / glance / let go |
 | A topic explained, or help with a problem | `SKILL/tasks/tutor.md` | understanding |
+| A tutor with a voice ("be strict", "roast me", "毒舌一点") | `SKILL/tasks/personas.md` | the same facts, another tone |
 
 "Help me prepare for the exam" with nothing more specific means: cheatsheet,
 mock exam and flashcards, then offer the plan. Weeks before the exam, start
@@ -51,6 +55,8 @@ with notes, map and plan. After a mock exam, grade and re-drill.
    and give the next hint, not the answer.
 
 ## First, always: extract the materials
+
+Run every command from the folder that holds `cram_out/` (the course folder).
 
 Skip this if `cram_out/sources/manifest.json` already exists and the materials
 have not changed. Scripts need `pip install typst pymupdf python-pptx` (run it
@@ -95,13 +101,15 @@ pipelines, formulas, numbers, pitfalls), every bullet ending in its source
 outputs from the digests, and open the source pages for anything you need
 verbatim.
 
-## Typst traps (cheatsheet, exam, re-drill)
+## Typst traps (cheatsheet, panic sheet, exam, re-drill)
 
 Wrap code and identifiers in backticks (`_`, `*`, `//`, `#`, `@`
 are markup outside them); in math write `c n` and `k T(n)` with spaces, `\/`
 for a slash, `<=`, `>=`, `!=`, `->`, `sum_(i=0)^(n-1)`, `"text"` for words. Escape
 `\@`, `\#` and `\$` in running text (`pass\@k`, `\$0.55`). Never put `;` right
 after a `#call[...]`: Typst swallows it.
+`*bold*` cannot contain another `*`: to bold single letters inside a word, write
+`#strong[I]nsertion`.
 `~` is a non-breaking space, so write ranges as `3–5`. `<CLS>` outside
 backticks is read as a label. A single newline is a space: in a multi-part
 answer, end each part with ` \` to break the line.

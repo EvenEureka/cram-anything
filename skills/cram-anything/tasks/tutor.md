@@ -45,3 +45,6 @@ at a time, and wait after each rung:
    over the answer is against most course policies and teaches nothing.
 
 Use the method the course teaches, even when a shorter one exists.
+
+If the student asks for a tone (strict, roasting, gentle), read
+`SKILL/tasks/personas.md`. For the quiz as a game, read `SKILL/tasks/battle.md`.

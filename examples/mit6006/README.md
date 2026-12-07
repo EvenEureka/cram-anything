@@ -22,3 +22,5 @@ licence.
 Also here: `cram_out/notes.md` + `notes.pdf` (study notes), `map.pdf` (mind map) and `plan.md` + `plan.ics` (a study plan for an exam on 2026-12-15 with one blocked day). These three were produced by a fresh agent that read only `SKILL.md`, as a test of the instructions.
 
 `cram_out/graded.tsv`, `progress.jsonl` and `mistakes.md` hold a **simulated** set of student answers (9 questions, 4 still open), there to show the mistake log.
+
+Fun modes: `cram_out/battle_card.png` is the card from a **simulated** boss battle on lectures 3 and 5 (state in `battle.json`), `cram_out/panic.pdf` is a last-90-minutes sheet, and `sheet_dark.pdf` is the cheatsheet in the dark theme. The panic sheet and the battle were produced by a fresh agent that read only `SKILL.md`.

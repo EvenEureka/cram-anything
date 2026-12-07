@@ -137,6 +137,24 @@ def tiles(lang):
 ''', ppi=110)
 
 
+def fun(lang):
+    """Tiles for the fun modes: battle card (already a PNG), panic sheet, dark theme."""
+    ex = EX[lang]
+    shutil.copy(ex / "battle_card.png", WORK / f"t_battle_{lang}.png")
+    pix = pymupdf.Pixmap(str(ex / "battle_card.png"))
+    ratios = {"battle": pix.width / pix.height,
+              "panic": shot(ex / "panic.pdf", f"t_panic_{lang}.png", dpi=170, window=(0.03, 0.02, 0.97)),
+              "dark": shot(ex / "sheet_dark.pdf", f"t_dark_{lang}.png", dpi=170)}
+    for name, r in ratios.items():
+        w, h = 480, 360
+        iw = w - 24 if r >= (w - 24) / (h - 24) else (h - 24) * r
+        bg = "#0f172a" if name != "panic" else "#f1f5f9"
+        render(f"tile_{name}_{lang}", f'''
+#set page(width: {w}pt, height: {h}pt, margin: 0pt, fill: rgb("{bg}"))
+#align(center + horizon, box(stroke: 0.6pt + rgb("#475569"), clip: true, radius: 4pt, image("t_{name}_{lang}.png", width: {iw}pt)))
+''', ppi=110)
+
+
 STEPS = {
     "en": [("Your materials", "PDF · PPTX · Markdown", "plain"), ("extract.py", "every page tagged\\ `L3 p2`", "script"),
            ("Your agent", "reads everything,\\ writes each output", "agent"), ("build.py", "citations · coverage\\ page fit · answers", "script"),
@@ -175,7 +193,7 @@ def pipeline(lang):
 
 if __name__ == "__main__":
     import sys
-    only = sys.argv[1:] or ["banner", "hero", "tiles", "pipeline"]
+    only = sys.argv[1:] or ["banner", "hero", "tiles", "pipeline", "fun"]
     for lang in ("en", "zh"):
         for name in only:
             globals()[name](lang)

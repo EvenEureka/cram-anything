@@ -22,3 +22,6 @@ An oral exam, one question at a time.
    give the score and what to restudy.
 
 Keep your turns short. The student should be writing more than you.
+
+If the student asks for a tone (strict, roasting, gentle), read
+`SKILL/tasks/personas.md`. For the quiz as a game, read `SKILL/tasks/battle.md`.

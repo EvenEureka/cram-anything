@@ -1,0 +1,147 @@
+{
+ "started": "2026-12-06T23:48:07",
+ "hearts": 4,
+ "combo": 3,
+ "best_combo": 6,
+ "xp": 805,
+ "bosses": {
+  "L1": {
+   "name": "第一章 NLP 基础概念",
+   "hp": 0
+  },
+  "L2": {
+   "name": "第二章 Transformer 架构",
+   "hp": 0
+  },
+  "L3": {
+   "name": "第三章 预训练语言模型",
+   "hp": 0
+  },
+  "L4": {
+   "name": "第四章 大语言模型",
+   "hp": 0
+  }
+ },
+ "log": [
+  {
+   "boss": "L1",
+   "q": "N-gram 基于什么假设？",
+   "result": "right",
+   "src": [
+    "L1 p16"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L1",
+   "q": "CBOW 和 Skip-Gram 谁预测谁？",
+   "result": "right",
+   "src": [
+    "L1 p17"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L1",
+   "q": "ELMo 解决了 Word2Vec 的什么问题？",
+   "result": "right",
+   "src": [
+    "L1 p18"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L2",
+   "q": "注意力分数为什么除以根号 d_k？",
+   "result": "right",
+   "src": [
+    "L2 p2"
+   ],
+   "dmg": 50,
+   "crit": true
+  },
+  {
+   "boss": "L2",
+   "q": "掩码矩阵哪些位置是负无穷？",
+   "result": "right",
+   "src": [
+    "L2 p5"
+   ],
+   "dmg": 50,
+   "crit": true
+  },
+  {
+   "boss": "L3",
+   "q": "MLM 选中 token 的三种处理比例？",
+   "result": "right",
+   "src": [
+    "L3 p2"
+   ],
+   "dmg": 50,
+   "crit": true
+  },
+  {
+   "boss": "L3",
+   "q": "SOP 的负例怎么构造？",
+   "result": "partial",
+   "src": [
+    "L3 p4"
+   ],
+   "dmg": 17,
+   "crit": false
+  },
+  {
+   "boss": "L3",
+   "q": "T5 把任务统一成什么形式？",
+   "result": "right",
+   "src": [
+    "L3 p6"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L4",
+   "q": "ZeRO-3 分片哪些内容？",
+   "result": "wrong",
+   "src": [
+    "L4 p6"
+   ],
+   "dmg": 0,
+   "crit": false
+  },
+  {
+   "boss": "L4",
+   "q": "PPO 更新哪两个模型？",
+   "result": "right",
+   "src": [
+    "L4 p8"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L4",
+   "q": "SFT 时哪部分不计 loss？",
+   "result": "right",
+   "src": [
+    "L4 p7"
+   ],
+   "dmg": 34,
+   "crit": false
+  },
+  {
+   "boss": "L4",
+   "q": "幻觉能根除吗？",
+   "result": "right",
+   "src": [
+    "L4 p4"
+   ],
+   "dmg": 34,
+   "crit": false
+  }
+ ]
+}
