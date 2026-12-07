@@ -4,7 +4,7 @@
 
 Mock oral exam with spoken answers, and the fixes from the first boss battle played in a real Claude Code session.
 
-- **Oral exam**: the agent examines you with follow-up questions, gives no hints, and holds its feedback until the end. `oral.py` keeps marks for accuracy, depth and clarity and writes `oral_report.md` with the pages to reread.
+- **Oral exam**: the agent examines you with follow-up questions, and runs in two modes: exam (no hints, feedback at the end) or practice (feedback after every question). `oral.py` keeps marks for accuracy, depth and clarity and writes `oral_report.md` with the pages to reread.
 - **Spoken answers**: use your app's dictation, or `oral.py listen` to record from the microphone (or read a voice memo) and transcribe on your machine with faster-whisper. It reports pace, filler words and pauses.
 
 - Defeating a boss gives one heart back. With the old rules a student who gets 70% right won a 10-lecture battle 38% of the time; now 94%. A student at 50% still loses most of them.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Oral exam: the agent is the examiner, this script keeps the marks and hears spoken answers.
 
-  python oral.py start  --out cram_out --lectures L3,L5 --minutes 15 --lang en
+  python oral.py start  --out cram_out --lectures L3,L5 --minutes 15 --lang en --feedback end|live
+  python oral.py mode   --out cram_out --feedback live # switch mode during the exam
   python oral.py listen --out cram_out                 # record from the microphone until a pause, transcribe locally
   python oral.py listen --out cram_out --file a.m4a    # or transcribe a voice memo
   python oral.py mark   --out cram_out --q "..." --src "L3 p4" --accuracy 3 --depth 2 --clarity 4 --note "..."
@@ -73,10 +74,26 @@ def cmd_start(args):
     if unknown:
         sys.exit(f"ORAL: FAIL - no such lecture: {unknown}")
     st = {"started": dt.datetime.now().isoformat(timespec="seconds"), "minutes": args.minutes, "lang": args.lang,
-          "lectures": tags, "items": [], "heard": []}
+          "lectures": tags, "feedback": args.feedback, "items": [], "heard": []}
     save(out, st)
     print(f"ORAL: OK - exam started on {', '.join(tags)} · {args.minutes} min")
-    print("NEXT: ask the first question and stop. No hints and no feedback until the exam is over.")
+    if args.feedback == "live":
+        print("MODE: practice - feedback after every question.")
+        print("NEXT: ask the first question and stop. Give the verdict only after the follow-ups, when you have marked the question.")
+    else:
+        print("MODE: exam - no hints and no verdicts until the exam is over.")
+        print("NEXT: ask the first question and stop.")
+
+
+def cmd_mode(args):
+    out = Path(args.out)
+    st = load(out)
+    st["feedback"] = args.feedback
+    save(out, st)
+    if args.feedback == "live":
+        print("MODE: practice - feedback after every question, from the next question you mark.")
+    else:
+        print("MODE: exam - no hints and no verdicts until the exam is over.")
 
 
 # ---------------------------------------------------------------- listen
@@ -214,7 +231,10 @@ def cmd_mark(args):
     print(f"MARKED: accuracy {scores['accuracy']}/4 · depth {scores['depth']}/4 · clarity {scores['clarity']}/4")
     print(clock(st))
     if elapsed_min(st) < st["minutes"]:
-        print("NEXT: ask the next question. Keep the marks to yourself until the exam is over.")
+        if st.get("feedback") == "live":
+            print("NEXT: tell the student these three marks, the correct point in one or two lines and the page to reread. Then ask the next question.")
+        else:
+            print("NEXT: ask the next question. Keep the marks to yourself until the exam is over.")
 
 
 # ---------------------------------------------------------------- report
@@ -280,6 +300,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("start"); s.add_argument("--out", default="cram_out"); s.add_argument("--lectures")
     s.add_argument("--minutes", type=int, default=15); s.add_argument("--lang", choices=["zh", "en"], help="language the student answers in")
+    s.add_argument("--feedback", choices=["end", "live"], default="end", help="end: exam mode, feedback after the last question; live: practice mode, feedback after every question")
     s.set_defaults(fn=cmd_start)
     l = sub.add_parser("listen"); l.add_argument("--out", default="cram_out"); l.add_argument("--file", help="an audio file instead of the microphone")
     l.add_argument("--max-seconds", type=int, default=120); l.add_argument("--silence", type=float, default=3.0, help="seconds of quiet that end the recording")
@@ -289,6 +310,7 @@ def main():
     for c in CRITERIA:
         m.add_argument("--" + c, type=int, required=True, help="0-4")
     m.add_argument("--followups", type=int, default=0); m.add_argument("--note", default=""); m.set_defaults(fn=cmd_mark)
+    o = sub.add_parser("mode"); o.add_argument("--out", default="cram_out"); o.add_argument("--feedback", choices=["end", "live"], required=True); o.set_defaults(fn=cmd_mode)
     r = sub.add_parser("report"); r.add_argument("--out", default="cram_out"); r.set_defaults(fn=cmd_report)
     args = ap.parse_args()
     args.fn(args)

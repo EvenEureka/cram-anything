@@ -73,7 +73,7 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
 | You say | What happens |
 |---|---|
 | "Boss battle on lectures 3 and 5" | Each lecture is a boss with 100 HP and you have five hearts. Right answers hit, three in a row start critical hits, wrong answers cost a heart. A script keeps the score, and you finish with `battle_card.png`. |
-| "Mock oral exam on lecture 5, I will answer by voice" | The agent is the examiner: one question, then follow-ups on the weakest part of your answer, no hints, feedback only at the end. Speak through your app's dictation, or let `oral.py listen` record and transcribe on your machine and measure pace, filler words and pauses. You get `oral_report.md` with marks for accuracy, depth and clarity. |
+| "Mock oral exam on lecture 5, I will answer by voice" | The agent is the examiner: one question, then follow-ups on the weakest part of your answer, in exam mode no hints and feedback only at the end, in practice mode feedback after every question. Speak through your app's dictation, or let `oral.py listen` record and transcribe on your machine and measure pace, filler words and pauses. You get `oral_report.md` with marks for accuracy, depth and clarity. |
 | "My exam is in 90 minutes" | One page in four zones: **memorise now**, **glance at**, **last check**, and **let go**: the topics you are told to stop worrying about. |
 | "Roast me" / "Be strict" / "Be gentle" | Six tutor voices: strict professor, roasting senior, gentle TA, Socrates, hype coach, confused classmate. The facts and page citations stay the same. |
 | "Dark theme" / "Add mnemonics" | `--theme dark` or `pastel` for the cheatsheet, and memory hooks for the lists that will not stay in your head. |

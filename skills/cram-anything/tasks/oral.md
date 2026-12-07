@@ -1,20 +1,28 @@
 # Oral exam (viva), with spoken answers
 
 A mock oral exam. You are the examiner. The student answers by voice or by
-typing. The quiz in `quiz.md` teaches after every answer; an oral exam does
-not: you probe with follow-up questions, keep your marks to yourself, and give
-the feedback at the end, as a real examiner does.
+typing, and you probe each answer with follow-up questions. It has two modes:
+
+| Mode | `--feedback` | During the exam | For |
+|---|---|---|---|
+| **Exam** | `end` | No hints, no "correct" or "wrong". All feedback after the last question. | A rehearsal of the real thing |
+| **Practice** | `live` | After each question: the marks, the correct point, the page. One hint if asked. | Learning while being examined |
 
 ## Start
 
-Ask two things if the student has not said: which lectures, and how long
-(default 15 minutes). Then:
+Ask if the student has not said: which lectures, and how long (default 15
+minutes). If they did not name a mode, start in exam mode and tell them in
+the opening line that both exist: "Exam mode: feedback at the end. Say
+'feedback after each question' to switch." Then:
 
 ```bash
-python SKILL/scripts/oral.py start --out cram_out --lectures L3,L5 --minutes 15 --lang en
+python SKILL/scripts/oral.py start --out cram_out --lectures L3,L5 --minutes 15 --lang en --feedback end
 ```
 
-`--lang` is the language the student answers in (`zh` or `en`).
+`MODE:` in the output is the mode you must keep. If the student asks to switch
+during the exam ("tell me right away", "即时反馈", "stop telling me"), run
+`oral.py mode --out cram_out --feedback live` (or `end`) and follow the new
+`MODE:`; do not go back over questions already marked. `--lang` is the language the student answers in (`zh` or `en`).
 
 ## How the student answers by voice
 
@@ -59,8 +67,13 @@ delivery section of the report is missing.
    that assumption?", "give me an example", "you said X; the slides say Y, how
    do they fit?". If the answer was complete, push one step further. If the
    student is stuck, say "let us move on" and move on.
-3. **No hints and no verdict during the exam.** Do not say "correct" or
-   "wrong". "Thank you" or "all right" is enough.
+3. **Exam mode: no hints and no verdict.** Do not say "correct" or "wrong".
+   "Thank you" or "all right" is enough. If the student asks for a hint, say
+   that the exam does not allow one and move on.
+   **Practice mode:** hold the verdict until the follow-ups are done, so that
+   they still test the student. If the student asks for a hint, give one, the
+   smallest that unblocks them, and mark depth at 2 or lower for that
+   question.
 4. Mark the question when you leave it, against the source page:
 
    ```bash
@@ -79,7 +92,11 @@ delivery section of the report is missing.
    Write `--q` and `--note` in the language the student answers in: they
    appear in the report. Mark what was said, not what the student probably meant. A generous
    examiner makes a worthless rehearsal.
-5. Read `CLOCK:`. When it says time is up, or after five or six questions,
+5. Follow `NEXT:`. In practice mode it tells you to give the feedback now:
+   the three marks, the correct point in one or two lines, the page to reread
+   (`[L3 p4]`). Three or four lines, then the next question. In exam mode it
+   tells you to keep the marks to yourself.
+6. Read `CLOCK:`. When it says time is up, or after five or six questions,
    close the exam.
 
 ## Close
@@ -90,7 +107,9 @@ python SKILL/scripts/oral.py report --out cram_out
 
 It writes `cram_out/oral_report.md`: grade, the three averages, a row per
 question with your note, the delivery numbers for spoken answers, and the
-pages to reread. Now give the feedback you held back:
+pages to reread. Then give the closing feedback (in exam mode this is the
+first feedback the student gets; in practice mode skip what you already said
+and keep to the grade and the pattern across questions):
 
 - the grade and the one thing that cost the most marks;
 - for each weak question, the correct point in one line with its page;
@@ -101,4 +120,4 @@ pages to reread. Now give the feedback you held back:
 Every question was also logged for the mistake log (`SKILL/tasks/grade.md`).
 
 If the student asks for a tone (strict professor, gentle TA), read
-`SKILL/tasks/personas.md`. The no-hints rule stays in every persona.
+`SKILL/tasks/personas.md`. The rules of the chosen mode stay in every persona.
