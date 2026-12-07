@@ -1,0 +1,9 @@
+Asymptotic order of f(n) = 3n^2 + n log n	right	L1 p2	
+Cost of insert_first on a static array	right	L2 p2	
+Amortized cost of dynamic array append	partial	L2 p4	gave O(1) but called it worst-case instead of amortized
+Why binary search needs a sorted array	right	L3 p1	
+Merge sort recurrence and its solution	right	L3 p5	
+Expected chain length under universal hashing	wrong	L4 p4	assumed keys are random instead of the hash function
+Lower bound for comparison sorting	partial	L5 p2	stated n log n but could not justify the n! leaves
+Running time of radix sort on keys below n^c	wrong	L5 p4	forgot the factor c: wrote O(n)
+When is counting sort linear	right	L5 p3	

@@ -5,8 +5,9 @@
   rgb("#b45309"), rgb("#6d28d9"), rgb("#0e7490"),
 )
 #let cjk-fonts = (
-  "Libertinus Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC",
-  "PingFang SC", "Microsoft YaHei", "SimSun", "Noto Sans CJK SC", "Droid Sans Fallback",
+  "Libertinus Serif", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei",
+  "Source Han Sans SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun",
+  "Droid Sans Fallback",
 )
 #let _topic = counter("cram-topic")
 

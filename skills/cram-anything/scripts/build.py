@@ -71,11 +71,18 @@ def check_refs(refs, manifest):
     return ok
 
 
+def font_dirs():
+    """Extra font folders: set CRAM_FONTS=/path/to/fonts to use fonts that are not installed system-wide."""
+    import os
+
+    return [d for d in os.environ.get("CRAM_FONTS", "").split(os.pathsep) if d]
+
+
 def compile_typ(src: Path, pdf: Path, inputs=None):
     import typst
 
     try:
-        typst.compile(str(src), output=str(pdf), root=str(src.parent), sys_inputs=inputs or {})
+        typst.compile(str(src), output=str(pdf), root=str(src.parent), sys_inputs=inputs or {}, font_paths=font_dirs())
     except Exception as e:
         print(f"COMPILE: FAIL\n{e}")
         sys.exit(1)
@@ -356,7 +363,7 @@ def cmd_map(args):
             print("MAP: FAIL - no outline found. Write '# Root' then '- node [L1 p2]' lines, two spaces per level.")
         ok = False
 
-    font = pymupdf.Font("cjk")
+    font = pymupdf.Font("cjk")  # built in and subsets well; an external CJK font would add megabytes
     size = lambda n: 13 if n["depth"] == 0 else 10 if n["depth"] == 1 else 8.5
     for n in nodes:
         n["w"] = font.text_length(n["label"], size(n)) + (font.text_length(" " + n["cite"], 6) if n["cite"] else 0) + (12 if n["depth"] <= 1 else 2)

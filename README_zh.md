@@ -1,51 +1,71 @@
 <div align="center">
 
-# Cram-Anything
+<p align="center"><img src="docs/img/banner_zh.png" alt="Cram-Anything" width="100%"></p>
 
-### 把课件丢进来：小抄、模拟卷、笔记、思维导图、复习计划、错题本，一个技能全包。
+<h1 align="center">Cram-Anything：住在你编程智能体里的备考老师</h1>
 
-给 Claude Code 等编程智能体用的技能（skill）。
+<p align="center">
+  <a href="README.md"><img alt="English" height="34" src="https://img.shields.io/badge/English-CDCFD4"></a>&nbsp;
+  <a href="README_zh.md"><img alt="简体中文" height="34" src="https://img.shields.io/badge/简体中文-BCDCF7"></a>
+</p>
 
-[English](README.md) · 简体中文
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) [![Stars](https://img.shields.io/github/stars/EvenEureka/cram-anything?style=flat-square&color=f59e0b)](https://github.com/EvenEureka/cram-anything/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-8b5cf6?style=flat-square)](skills/cram-anything/SKILL.md) [![Typst](https://img.shields.io/badge/排版-Typst-239dad?style=flat-square)](https://typst.app) [![No server](https://img.shields.io/badge/服务器-不需要-10b981?style=flat-square)](#-工作原理) [![No API key](https://img.shields.io/badge/额外_API_key-不需要-10b981?style=flat-square)](#-工作原理) [![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 
-<img src="docs/img/cheatsheet_zh.png" width="92%" alt="由 Happy-LLM 前四章生成的一页小抄">
-
-<sub>《Happy-LLM》前四章（约 10 万字）→ 一张 A4。11 个主题块，94 处出处引用，字号自动选到刚好填满。</sub>
+[核心特性](#-核心特性) · [产出一览](#-产出一览) · [快速开始](#-快速开始) · [十句话](#-十句话十件事) · [工作原理](#-工作原理) · [示例](#-示例) · [路线图](#%EF%B8%8F-路线图)
 
 </div>
-
-## 它能帮你做什么
-
-一个只读你自己课件的辅导老师，从开学用到考前一晚。
-
-| | 你说 | 你得到 |
-|---|---|---|
-| 📄 | “做小抄，允许带一张 A4” | **小抄** `cheatsheet.pdf`：正好填满允许的页数，字号自动选到能放下的最大值 |
-| 📝 | “出一套模拟卷” | **模拟卷和答案** `exam.pdf` `exam_answers.pdf`：按这门课的风格出新题，每个答案标出该回看哪一页 |
-| 🃏 | “做闪卡” | **闪卡** `cards.tsv`：直接导入 Anki |
-| 📒 | “整理笔记” | **讲义笔记** `notes.md` `notes.pdf`：每讲一节，每条要点带出处 |
-| 🧠 | “画思维导图” | **思维导图** `map.pdf`：整门课一张图，矢量，可打印 |
-| 📅 | “15 号考试，每天两小时” | **复习计划** `plan.md` `plan.ics`：按天排好，可导入日历 |
-| ✅ | “帮我批改” | **批改 + 错题本** `mistakes.md`：记下每道题错在哪，按讲次统计正确率 |
-| 🎯 | “针对错题再练” | **错题重练卷** `weak.pdf`：每道错题换数字再考一次，做对的从错题本里划掉 |
-| 💬 | “抽问我” | 在对话里一题一题问，答错的隔几题换个问法再来 |
-| 🧑‍🏫 | “讲讲第 5 讲”“这道题不会” | 用课件的记号讲解，讲一段问一句；作业只给下一步提示，不直接给答案 |
-
-**每一行都有出处。** 每个知识块、每道题、每张卡片、每个导图节点都带 `[L3 p2]` 这样的标记：第 3 讲第 2 页。引用指向不存在的页码时构建会失败，完全没覆盖到的讲次也会被列出来。
 
 <div align="center">
-<img src="docs/img/map_zh.png" width="80%" alt="由 Happy-LLM 前四章生成的思维导图">
+<img src="docs/img/hero_zh.png" alt="由 Happy-LLM 前四章生成的一页小抄、思维导图和模拟卷答案" width="900">
+
+<sub>《Happy-LLM》前四章（约 10 万字）丢进去，拿到一张正好填满的 A4 小抄、一张思维导图和一套带答案的模拟卷。</sub>
 </div>
 
-## 快速开始
+---
 
-直接告诉你的编程智能体（Claude Code、Codex 等）：
+### 📰 动态
 
+- **2026-12-06** 🎓 Cram-Anything 发布：一个技能做十件备考的事，附中英文示例。
+
+## ✨ 核心特性
+
+Cram-Anything 把你已经在用的编程智能体变成一位只读你自己课件的老师。
+
+- **小抄正好填满允许的页数** — “一张 A4 正反面”就是两整页。构建脚本自动选出能放下的最大字号，并告诉智能体该删还是该加，直到最后一页填满。
+- **每一行都标出处** — 每个知识块、每道题、每张卡片、每个导图节点都带 `[L3 p2]` 这样的标记。引用指向不存在的页码时，构建直接失败。
+- **一个技能，十件事** — 小抄、模拟卷、闪卡、笔记、思维导图、复习计划、批改、错题本、抽问、讲解，共用同一份带页码的课件文字。
+- **跟着错题走的闭环** — 每次作答都被批改并记录。最薄弱的页决定下一份重练卷考什么，做对的错题自动从错题本里划掉。
+- **整门课，不只是一章** — 16 讲、1427 页的课，通过分讲并行摘要压成两页小抄。
+- **什么都不用部署** — 一个说明文件夹加四个小脚本。不需要服务器，不需要向量数据库，不需要额外的 API key：模型就是你正在用的那个智能体。
+
+## 🎬 产出一览
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_cheatsheet_zh.png" alt="小抄"><br><b>📄 小抄</b><br><sub>正好填满考试允许的页数</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_exam_zh.png" alt="模拟卷答案"><br><b>📝 模拟卷和答案</b><br><sub>每个答案标出该回看哪一页</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_map_zh.png" alt="思维导图"><br><b>🧠 思维导图</b><br><sub>整门课一张图，可打印</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_notes_zh.png" alt="讲义笔记"><br><b>📒 讲义笔记</b><br><sub>每讲一节，每条要点带出处</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_plan_zh.png" alt="复习计划"><br><b>📅 复习计划</b><br><sub>按天排好，可导入日历</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_mistakes_zh.png" alt="错题本"><br><b>✅ 错题本</b><br><sub>错在哪，该回看哪</sub></td>
+  </tr>
+</table>
+
+## 🚀 快速开始
+
+### 让智能体自己装
+
+在放课件的文件夹里打开你的编程智能体（Claude Code、Codex 等），粘贴：
+
+```text
+下载 https://github.com/EvenEureka/cram-anything，安装 skills/cram-anything 这个技能。
+然后用这个文件夹里的课件给我做小抄。考试允许带一张 A4 纸，正反面。
 ```
-下载 https://github.com/EvenEureka/cram-anything，安装这个 skill，然后用这个文件夹里的课件给我做小抄。考试允许带一张 A4 纸，正反面。
-```
 
-或者手动安装：
+<details>
+<summary><b>手动安装</b></summary>
 
 ```bash
 git clone https://github.com/EvenEureka/cram-anything
@@ -61,45 +81,129 @@ pip install typst pymupdf python-pptx
 
 然后在放课件的文件夹里打开 Claude Code，输入：
 
-```
+```text
 /cram-anything  期中考第 1–5 讲，允许带一张 A4 纸，正反面。
 ```
 
-不需要安装 LaTeX。排版用 [Typst](https://typst.app)，随 `pip install` 装好，一页小抄编译不到一秒。中文课件直接使用系统自带字体。
+其他支持 `SKILL.md` 技能的智能体：把 `skills/cram-anything` 复制到它的技能目录。
 
-## 工作流程
+</details>
 
-```
-你的 PDF / PPTX / 笔记
-        │  extract.py      每一页打上标记  === L3 p2 ===
-        ▼
-   智能体通读全部材料，写出小抄、试卷、笔记、导图、计划
-        │  build.py        引用 · 覆盖 · 版面 · 答案 逐项检查
-        ▼
-   有一项没过 → 智能体修改并重新构建
-        ▼
-   PDF、Anki 卡片、日历文件
-        │  track.py        记录每次作答，汇总薄弱页
-        ▼
-   错题本 → 重练卷 → 调整后的复习计划
-```
+<details>
+<summary><b>环境要求与字体</b></summary>
 
-阅读、写作和讲解交给智能体，数页数、核对引用和记账交给三个小脚本。不需要服务器，不需要额外的 API key。
+- Python 3.9 以上和上面三个包。不需要安装 LaTeX：排版用 [Typst](https://typst.app)，随 `pip install` 装好，一页小抄编译不到一秒。
+- 支持的输入：PDF、PPTX、Markdown、纯文本。
+- 中文课件使用你机器上的字体（苹方、微软雅黑、思源等）。要用没有装进系统的字体，把 `CRAM_FONTS` 指向字体所在文件夹。
 
-## 不用向量数据库
+</details>
 
-回答“这个在课件哪一页”时，智能体在带页码的文字上做本地关键词检索。在一门 1427 页的课上，用 20 个故意换了说法的问题测试（其中 8 个是中文问题对英文课件），答案页进入前 5 的有 17 个，讲次找对的有 20 个。[详情](examples/cs329z/retrieval_eval)
+## 💬 十句话，十件事
 
-## 示例
+| | 你说 | 你得到 |
+|---|---|---|
+| 📄 | “做小抄，允许带一张 A4 正反面” | `cheatsheet.pdf`，字号是能放下的最大值 |
+| 📝 | “出一套模拟卷” | `exam.pdf` 和 `exam_answers.pdf`，按这门课的风格出的新题 |
+| 🃏 | “做闪卡” | `cards.tsv`，直接导入 Anki |
+| 📒 | “整理这几讲的笔记” | `notes.md` 和 `notes.pdf` |
+| 🧠 | “画个思维导图” | `map.pdf` |
+| 📅 | “15 号考试，每天两小时，周六不行” | `plan.md` 和可导入日历的 `plan.ics` |
+| ✅ | “帮我批改” | 得分、每讲的正确率和 `mistakes.md` |
+| 🎯 | “针对错题再练” | `weak.pdf`：每道错题换数字再考一次 |
+| 💬 | “抽问我” | 在对话里一题一题问，答错的隔几题换个问法再来 |
+| 🧑‍🏫 | “讲讲第 5 讲”“这道题不会” | 用课件的记号讲解；作业只给下一步提示，不直接给答案 |
 
-- [`examples/happy-llm`](examples/happy-llm)：Datawhale《Happy-LLM》第 1–4 章的全部十种产出（中文，CC BY-NC-SA 4.0）。
-- [`examples/mit6006`](examples/mit6006)：MIT 6.006 第 1–5 讲的完整产出（讲义版权归 MIT OpenCourseWare，CC BY-NC-SA 4.0）。
-- [`examples/cs329z`](examples/cs329z)：Stanford CS 329Z 整门课 16 讲、1427 页 slides 的做法说明。
+## 🔍 工作原理
 
-## 分享你的课程
+<div align="center">
+<img src="docs/img/pipeline_zh.png" alt="课件、extract.py、智能体、build.py、产出，以及记录错题的 track.py" width="900">
+</div>
+
+阅读、写作和讲解交给智能体。给每页打标记、数页数、核对引用、记账，这些不该交给智能体的事由四个小脚本来做。
+
+<details>
+<summary><b>每一行都标出处</b></summary>
+
+`extract.py` 把课件的每一页写在一个标记下面：`=== L3 p2 ===` 就是第 3 讲第 2 页。此后智能体写的每一条内容都必须带这样的标记。`build.py` 逐项报告：
+
+- `CITATIONS` — 每个标记都指向真实存在的页。
+- `COVERAGE` — 哪些讲次完全没被覆盖。
+- `FIT` — 小抄正好用满允许的页数，字号在 5.5 到 9 pt 之间取最大。
+- `ANSWERS` — 每道题都有答案和该回看的页。
+
+每一项都显示 `OK` 之前，智能体会一直修改。
+
+</details>
+
+<details>
+<summary><b>不用向量数据库</b></summary>
+
+回答“这个在课件哪一页”时，智能体运行 `search.py`，在带页码的文字上做本地关键词排序。
+
+在一门 1427 页的课上，用 20 个故意换了说法的问题测试，其中 8 个是中文问题对英文课件：
+
+| 搜索用的词 | 答案页进前 5 | 讲次进前 5 |
+|---|---|---|
+| 学生的原话 | 13 / 20 | 19 / 20 |
+| 智能体写的三种说法 | 17 / 20 | 20 / 20 |
+
+三个没中的都落在答案页前后一到三页。[测试题和细节](examples/cs329z/retrieval_eval)
+
+</details>
+
+<details>
+<summary><b>大课程怎么处理</b></summary>
+
+超过约 150 页时，智能体先为每一讲写一份摘要，能启动子任务时并行进行：每份几百字的考点，每条带页码。各种产出从摘要写起，需要原文时再打开对应的页。[16 讲的课是怎么做的](examples/cs329z)
+
+</details>
+
+## 🪶 选 Cram-Anything，还是完整的辅导应用？
+
+[DeepTutor](https://github.com/HKUDS/DeepTutor) 是一套完整的学习工作台：桌面和网页应用、知识库、记忆、笔记本。Cram-Anything 是装进你手边那个智能体的一个技能文件夹。
+
+| | Cram-Anything | 完整的辅导应用 |
+|---|---|---|
+| 运行在 | 编程智能体的对话框里 | 自己的桌面或网页应用里 |
+| 安装 | 复制一个文件夹 | 安装后配置模型服务商 |
+| 模型 | 智能体自带的 | 你接入的服务商和 key |
+| 怎么找页 | 本地关键词检索 | 建好索引的知识库 |
+| 产出 | 你文件夹里的文件：PDF、Anki、日历 | 一个可以长期回来用的工作台 |
+| 最适合 | 一门课、一场考试、这一周 | 多门学科、长期学习 |
+
+## 📚 示例
+
+| 课程 | 材料 | 内容 |
+|---|---|---|
+| [Happy-LLM](examples/happy-llm) | 4 章 Markdown，中文 | 全部产出，外加一份错题重练卷 |
+| [MIT 6.006](examples/mit6006) | 5 份讲义 PDF，英文 | 小抄、模拟卷、闪卡、笔记、思维导图、计划、错题本 |
+| [Stanford CS 329Z](examples/cs329z) | 16 讲，1427 页 slides | 整门课的做法，以及检索测试 |
+
+示例里的批改记录是模拟的作答，用来展示错题本。
+
+## 🗺️ 路线图
+
+- [x] 小抄、模拟卷、闪卡
+- [x] 笔记、思维导图、复习计划
+- [x] 批改、错题本、错题重练
+- [ ] 真题模式：从往年试卷学习出题风格
+- [ ] 小抄上放图：从 slides 里裁出来
+- [ ] 一条命令安装
+
+## 🤝 分享你的课程
 
 为一门课件公开的课做了小抄？新建 `examples/<学校>-<课程>/`，附一份写明来源和许可的 README，然后提交 PR。
 
-## 许可
+## 🙏 致谢
+
+排版用 [Typst](https://typst.app)，PDF 处理用 [PyMuPDF](https://pymupdf.readthedocs.io)。示例材料来自 [MIT OpenCourseWare](https://ocw.mit.edu) 和 [Datawhale Happy-LLM](https://github.com/datawhalechina/happy-llm)，均为 CC BY-NC-SA 4.0。分讲并行和一句话安装的做法参考了 [AutoPku](https://github.com/WindGraham/AutoPku)。
+
+## 📄 许可
 
 代码：MIT。示例产出遵循其来源材料的许可。
+
+<div align="center">
+
+如果 Cram-Anything 帮你撑过了考试周，点个 ⭐ 能让下一位同学找到它。
+
+</div>

@@ -20,3 +20,5 @@ files in `cram_out/` are derived from them and are shared under the same
 licence.
 
 Also here: `cram_out/notes.md` + `notes.pdf` (study notes), `map.pdf` (mind map) and `plan.md` + `plan.ics` (a study plan for an exam on 2026-12-15 with one blocked day). These three were produced by a fresh agent that read only `SKILL.md`, as a test of the instructions.
+
+`cram_out/graded.tsv`, `progress.jsonl` and `mistakes.md` hold a **simulated** set of student answers (9 questions, 4 still open), there to show the mistake log.

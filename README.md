@@ -1,51 +1,71 @@
 <div align="center">
 
-# Cram-Anything
+<p align="center"><img src="docs/img/banner_en.png" alt="Cram-Anything" width="100%"></p>
 
-### Drop in your lecture slides. Get a cheatsheet, mock exam, notes, mind map, study plan and a mistake log.
+<h1 align="center">Cram-Anything: The Exam-Prep Tutor in Your Coding Agent</h1>
 
-An agent skill for Claude Code and other coding agents.
+<p align="center">
+  <a href="README.md"><img alt="English" height="34" src="https://img.shields.io/badge/English-BCDCF7"></a>&nbsp;
+  <a href="README_zh.md"><img alt="简体中文" height="34" src="https://img.shields.io/badge/简体中文-CDCFD4"></a>
+</p>
 
-English · [简体中文](README_zh.md)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) [![Stars](https://img.shields.io/github/stars/EvenEureka/cram-anything?style=flat-square&color=f59e0b)](https://github.com/EvenEureka/cram-anything/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-8b5cf6?style=flat-square)](skills/cram-anything/SKILL.md) [![Typst](https://img.shields.io/badge/Layout-Typst-239dad?style=flat-square)](https://typst.app) [![No server](https://img.shields.io/badge/Server-none-10b981?style=flat-square)](#-how-it-works) [![No API key](https://img.shields.io/badge/Extra_API_key-none-10b981?style=flat-square)](#-how-it-works) [![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 
-<img src="docs/img/cheatsheet.png" width="92%" alt="One-page cheatsheet generated from five MIT 6.006 lectures">
-
-<sub>Five MIT 6.006 lecture PDFs → one page. 16 topics, 65 page citations, font size chosen automatically to fill the sheet.</sub>
+[Features](#-key-features) · [Gallery](#-what-you-get) · [Get Started](#-get-started) · [Ten Things to Say](#-ten-things-to-say) · [How It Works](#-how-it-works) · [Examples](#-examples) · [Roadmap](#%EF%B8%8F-roadmap)
 
 </div>
-
-## What it does
-
-A tutor that reads only your own course materials, from the first week to the night before the exam.
-
-| | You say | You get |
-|---|---|---|
-| 📄 | "Make a cheatsheet, one sheet both sides" | **Cheatsheet** `cheatsheet.pdf`: fills exactly the pages your exam allows, at the largest font that fits |
-| 📝 | "Write me a mock exam" | **Mock exam + answer key** `exam.pdf` `exam_answers.pdf`: new questions in the style of your course; every answer names the page to reread |
-| 🃏 | "Flashcards" | **Flashcards** `cards.tsv`: imports straight into Anki |
-| 📒 | "Notes for these lectures" | **Study notes** `notes.md` `notes.pdf`: one section per lecture, every point sourced |
-| 🧠 | "Show me the big picture" | **Mind map** `map.pdf`: the whole course on one printable page |
-| 📅 | "Exam on the 15th, two hours a day" | **Study plan** `plan.md` `plan.ics`: day by day, imports into your calendar |
-| ✅ | "Grade my answers" | **Grading + mistake log** `mistakes.md`: what went wrong in each answer, accuracy per lecture |
-| 🎯 | "Drill what I got wrong" | **Re-drill sheet** `weak.pdf`: each mistake tested again with new numbers; a mistake answered right leaves the log |
-| 💬 | "Quiz me" | One question at a time in the chat; wrong answers come back reworded |
-| 🧑‍🏫 | "Explain lecture 5" / "I'm stuck on this problem" | Explanations in your course's notation with a check question after each step; for homework, the next hint and not the answer |
-
-**Every line is cited.** Each block, question, card and map node carries a tag like `[L3 p2]`: lecture 3, page 2. The build fails on any citation that does not point at a real page in your materials, and lists lectures the output never touches.
 
 <div align="center">
-<img src="docs/img/exam_answers.png" width="60%" alt="Mock exam answer key with review pointers">
+<img src="docs/img/hero_en.png" alt="A one-page cheatsheet, a mind map and a mock-exam answer key generated from five MIT 6.006 lectures" width="900">
+
+<sub>Five MIT 6.006 lecture PDFs in. One page that fits the exam rule, a mind map and a mock exam with its answer key out.</sub>
 </div>
 
-## Quick start
+---
 
-Tell your coding agent (Claude Code, Codex, ...):
+### 📰 News
 
+- **2026-12-06** 🎓 Cram-Anything is released: ten study tasks in one skill, with examples in English and Chinese.
+
+## ✨ Key Features
+
+Cram-Anything turns the coding agent you already run into a tutor that works only from your own course materials.
+
+- **A cheatsheet that fits the rule** — "One sheet, both sides" means two full pages. The build picks the largest font that fits and tells the agent to cut or add until the last page is full.
+- **Every line cited to the page** — Each block, question, card and map node carries a tag like `[L3 p2]`. The build fails on a citation that points at a page that does not exist.
+- **Ten study tasks, one skill** — Cheatsheet, mock exam, flashcards, notes, mind map, study plan, grading, mistake log, quiz and tutoring share one set of page-tagged sources.
+- **A loop that follows your mistakes** — Answers are graded and logged. The weakest pages drive the next re-drill sheet, and a mistake answered right leaves the log.
+- **Whole courses, not just a chapter** — A 16-deck, 1,427-slide course becomes a two-page sheet through parallel per-lecture digests.
+- **Nothing to host** — One folder of instructions and four small scripts. No server, no vector database, no extra API key: the model is the agent you already use.
+
+## 🎬 What You Get
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_cheatsheet_en.png" alt="Cheatsheet"><br><b>📄 Cheatsheet</b><br><sub>Fills exactly the pages your exam allows</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_exam_en.png" alt="Mock exam answer key"><br><b>📝 Mock exam + answer key</b><br><sub>Every answer names the page to reread</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_map_en.png" alt="Mind map"><br><b>🧠 Mind map</b><br><sub>The whole course on one printable page</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/img/tile_notes_en.png" alt="Study notes"><br><b>📒 Study notes</b><br><sub>One section per lecture, every point sourced</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_plan_en.png" alt="Study plan"><br><b>📅 Study plan</b><br><sub>Day by day, imports into your calendar</sub></td>
+    <td width="33%" align="center"><img src="docs/img/tile_mistakes_en.png" alt="Mistake log"><br><b>✅ Mistake log</b><br><sub>What went wrong, and where to look</sub></td>
+  </tr>
+</table>
+
+## 🚀 Get Started
+
+### Let your agent set it up
+
+Open your coding agent (Claude Code, Codex, ...) in the folder that holds your course materials and paste:
+
+```text
+Download https://github.com/EvenEureka/cram-anything and install the skill in skills/cram-anything.
+Then make me a cheatsheet from the slides in this folder. My exam allows one letter sheet, both sides.
 ```
-Download https://github.com/EvenEureka/cram-anything, install the skill, and make me a cheatsheet from the slides in this folder. My exam allows one letter sheet, both sides.
-```
 
-Or install by hand:
+<details>
+<summary><b>Install by hand</b></summary>
 
 ```bash
 git clone https://github.com/EvenEureka/cram-anything
@@ -59,56 +79,131 @@ cp -r cram-anything/skills/cram-anything ~/.claude/skills/
 pip install typst pymupdf python-pptx
 ```
 
-Then open Claude Code in the folder that holds your course materials and say:
+Then open Claude Code in your course folder and say:
 
-```
+```text
 /cram-anything  My midterm covers lectures 1–5. One letter sheet, both sides.
 ```
 
 Other agents that read `SKILL.md` skills: copy `skills/cram-anything` into that agent's skills directory.
 
-No LaTeX install. Layout runs on [Typst](https://typst.app), which arrives with the `pip install` and compiles a sheet in under a second. Chinese, Japanese and Korean materials work with the fonts already on your machine.
+</details>
 
-## How it works
+<details>
+<summary><b>Requirements and fonts</b></summary>
 
-```
-your PDFs / PPTX / notes
-        │  extract.py      every page tagged  === L3 p2 ===
-        ▼
-   the agent reads everything and writes the sheet, exam, notes, map, plan
-        │  build.py        CITATIONS · COVERAGE · FIT · ANSWERS
-        ▼
-   verdict not OK → the agent edits and rebuilds
-        ▼
-   PDFs, Anki cards, calendar file
-        │  track.py        logs every answer, finds the weak pages
-        ▼
-   mistake log → re-drill sheet → adjusted plan
-```
+- Python 3.9+ and the three packages above. No LaTeX: layout runs on [Typst](https://typst.app), which arrives with `pip install` and compiles a sheet in under a second.
+- Input: PDF, PPTX, Markdown and plain text.
+- Chinese, Japanese and Korean materials use the fonts on your machine. To use a font that is not installed system-wide, point `CRAM_FONTS` at its folder.
 
-The agent does the reading, the writing and the teaching. Three small scripts do the parts an agent should not be trusted with: counting pages, checking citations and keeping score. No server, no extra API key.
+</details>
 
-## No vector database
+## 💬 Ten Things to Say
 
-To answer "where is this in my slides?", the agent runs a local keyword search over the page-tagged text. On a 1,427-slide course, with 20 questions reworded away from the slides (8 of them in Chinese against English slides), the right slide was in the top five for 17 of 20 and the right lecture for 20 of 20. [Details](examples/cs329z/retrieval_eval).
+| | You say | You get |
+|---|---|---|
+| 📄 | "Make a cheatsheet, one sheet both sides" | `cheatsheet.pdf` at the largest font that fits the page limit |
+| 📝 | "Write me a mock exam" | `exam.pdf` and `exam_answers.pdf`, new questions in the style of your course |
+| 🃏 | "Flashcards" | `cards.tsv`, imports straight into Anki |
+| 📒 | "Notes for these lectures" | `notes.md` and `notes.pdf` |
+| 🧠 | "Show me the big picture" | `map.pdf` |
+| 📅 | "Exam on the 15th, two hours a day, not Saturday" | `plan.md` and `plan.ics` for your calendar |
+| ✅ | "Grade my answers" | A score, accuracy per lecture, and `mistakes.md` |
+| 🎯 | "Drill what I got wrong" | `weak.pdf`: each mistake tested again with new numbers |
+| 💬 | "Quiz me" | One question at a time in the chat; wrong answers come back reworded |
+| 🧑‍🏫 | "Explain lecture 5" / "I'm stuck on this problem" | Explanations in your course's notation; for homework, the next hint and not the answer |
 
-## Example
+## 🔍 How It Works
 
-- [`examples/mit6006`](examples/mit6006): full output for Lectures 1–5 of MIT 6.006 (lecture notes © MIT OpenCourseWare, CC BY-NC-SA 4.0).
-- [`examples/happy-llm`](examples/happy-llm): a Chinese example with all ten outputs, chapters 1–4 of Datawhale's Happy-LLM (CC BY-NC-SA 4.0).
-- [`examples/cs329z`](examples/cs329z): how a whole course (16 decks, 1,427 slides) becomes a two-page sheet.
+<div align="center">
+<img src="docs/img/pipeline_en.png" alt="Materials, extract.py, your agent, build.py, outputs, with track.py feeding mistakes back" width="900">
+</div>
 
-## Share your course
+The agent does the reading, the writing and the teaching. Four small scripts do the parts an agent should not be trusted with: tagging pages, counting pages, checking citations and keeping score.
 
-Made a sheet for a course with open materials? Add `examples/<school>-<course>/` with a short README naming the source and its licence, and open a pull request.
+<details>
+<summary><b>Every line is cited</b></summary>
 
-## Roadmap
+`extract.py` writes each page of your materials under a tag: `=== L3 p2 ===` is lecture 3, page 2. Everything the agent writes afterwards must carry such a tag. `build.py` reports:
 
+- `CITATIONS` — every tag points at a page that exists.
+- `COVERAGE` — which lectures the output never touches.
+- `FIT` — the cheatsheet uses exactly the allowed pages, at the largest font between 5.5 and 9 pt.
+- `ANSWERS` — every exam question has an answer and a page to reread.
+
+The agent keeps editing until each line says `OK`.
+
+</details>
+
+<details>
+<summary><b>No vector database</b></summary>
+
+To answer "where is this in my slides?", the agent runs `search.py`, a local keyword ranker over the page-tagged text.
+
+Tested on a 1,427-slide course with 20 questions reworded away from the slides, 8 of them asked in Chinese against English slides:
+
+| Query | Right slide in top 5 | Right lecture in top 5 |
+|---|---|---|
+| The student's question as typed | 13 / 20 | 19 / 20 |
+| Three phrasings written by the agent | 17 / 20 | 20 / 20 |
+
+The three misses each landed one to three slides from the answer. [Test set and details](examples/cs329z/retrieval_eval).
+
+</details>
+
+<details>
+<summary><b>Large courses</b></summary>
+
+Above about 150 pages, the agent first writes a digest per lecture, in parallel when it can start subagents: 350–500 words of exam-relevant points, each with its page tag. The outputs are written from the digests, with the source pages opened for anything needed verbatim. [How a 16-deck course was done](examples/cs329z).
+
+</details>
+
+## 🪶 Cram-Anything or a Full Tutoring App?
+
+[DeepTutor](https://github.com/HKUDS/DeepTutor) is a complete learning workspace: desktop and web app, knowledge bases, memory, notebooks. Cram-Anything is one skill folder for the agent you already have open.
+
+| | Cram-Anything | A full tutoring app |
+|---|---|---|
+| Runs in | Your coding agent's chat | Its own desktop or web app |
+| Setup | Copy one folder | Install, then configure a model provider |
+| Model | The agent's own | A provider and key you connect |
+| Finds pages by | Local keyword search | Indexed knowledge bases |
+| Output | Files in your folder: PDF, Anki, calendar | A workspace you return to |
+| Best for | One course, one exam, this week | Many subjects over a long time |
+
+## 📚 Examples
+
+| Course | Materials | What is there |
+|---|---|---|
+| [MIT 6.006](examples/mit6006) | 5 lecture PDFs, English | Cheatsheet, mock exam, cards, notes, mind map, plan, mistake log |
+| [Happy-LLM](examples/happy-llm) | 4 chapters in Markdown, Chinese | All outputs, plus a re-drill sheet |
+| [Stanford CS 329Z](examples/cs329z) | 16 decks, 1,427 slides | How a whole course is done, and the search test |
+
+The graded answers in the examples are simulated, to show the mistake log.
+
+## 🗺️ Roadmap
+
+- [x] Cheatsheet, mock exam, flashcards
+- [x] Notes, mind map, study plan
+- [x] Grading, mistake log, re-drill
 - [ ] Past-paper mode: learn the question style from old exams
-- [x] Weak-spot loop: grade answers, keep a mistake log, re-drill
 - [ ] Figures on the cheatsheet, cropped from the slides
 - [ ] One-command install
 
-## Licence
+## 🤝 Share Your Course
+
+Made a sheet for a course with open materials? Add `examples/<school>-<course>/` with a short README naming the source and its licence, and open a pull request.
+
+## 🙏 Acknowledgements
+
+Layout by [Typst](https://typst.app), PDF handling by [PyMuPDF](https://pymupdf.readthedocs.io). Example materials from [MIT OpenCourseWare](https://ocw.mit.edu) and [Datawhale Happy-LLM](https://github.com/datawhalechina/happy-llm), both CC BY-NC-SA 4.0. The per-lecture parallel agents and the one-sentence install follow [AutoPku](https://github.com/WindGraham/AutoPku).
+
+## 📄 Licence
 
 Code: MIT. Example outputs follow the licence of their source materials.
+
+<div align="center">
+
+If Cram-Anything saved your exam week, a ⭐ helps the next student find it.
+
+</div>

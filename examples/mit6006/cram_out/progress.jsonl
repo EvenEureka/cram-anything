@@ -1,0 +1,9 @@
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Asymptotic order of f(n) = 3n^2 + n log n", "result": "right", "src": ["L1 p2"], "note": ""}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Cost of insert_first on a static array", "result": "right", "src": ["L2 p2"], "note": ""}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Amortized cost of dynamic array append", "result": "partial", "src": ["L2 p4"], "note": "gave O(1) but called it worst-case instead of amortized"}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Why binary search needs a sorted array", "result": "right", "src": ["L3 p1"], "note": ""}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Merge sort recurrence and its solution", "result": "right", "src": ["L3 p5"], "note": ""}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Expected chain length under universal hashing", "result": "wrong", "src": ["L4 p4"], "note": "assumed keys are random instead of the hash function"}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Lower bound for comparison sorting", "result": "partial", "src": ["L5 p2"], "note": "stated n log n but could not justify the n! leaves"}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "Running time of radix sort on keys below n^c", "result": "wrong", "src": ["L5 p4"], "note": "forgot the factor c: wrote O(n)"}
+{"time": "2026-12-06T23:16:00", "kind": "exam", "q": "When is counting sort linear", "result": "right", "src": ["L5 p3"], "note": ""}

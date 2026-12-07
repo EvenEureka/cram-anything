@@ -4,8 +4,9 @@
 #let show-answers = sys.inputs.at("answers", default: "false") == "true"
 #let _q = counter("cram-question")
 #let cjk-fonts = (
-  "Libertinus Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC",
-  "PingFang SC", "Microsoft YaHei", "SimSun", "Noto Sans CJK SC", "Droid Sans Fallback",
+  "Libertinus Serif", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei",
+  "Source Han Sans SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun",
+  "Droid Sans Fallback",
 )
 
 // #question(points: 6, answer: [...], src: ("L3 p2",))[Question text]

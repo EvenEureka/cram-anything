@@ -6,3 +6,4 @@ examples/*/materials/
 examples/*/cram_out/sources/*.txt
 examples/*/cram_out/preview/
 examples/cs329z/cram_out/
+.fonts/
