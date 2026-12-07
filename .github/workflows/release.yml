@@ -1,0 +1,24 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the skill
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          (cd skills && zip -qr "../cram-anything-skill-${VERSION}.zip" cram-anything -x "*/__pycache__/*")
+          # The changelog section of this version becomes the release notes.
+          awk -v v="## ${VERSION} " 'index($0, v) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "cram-anything-skill-${VERSION}.zip" \
+            --title "Cram-Anything ${VERSION}" --notes-file notes.md
