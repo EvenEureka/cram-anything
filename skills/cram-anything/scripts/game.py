@@ -49,15 +49,22 @@ def boss_name(tag, info):
     return Path(info["file"]).stem
 
 
-def rank(xp, zh):
-    title = RANKS[0]
-    for r in RANKS:
-        if xp >= r[0]:
-            title = r
-    return title[2] if zh else title[1]
+ACC_CAP = [(0.85, 4), (0.70, 3), (0.50, 2), (0.0, 1)]  # accuracy needed for each top rank
+
+
+def rank(st, zh):
+    """Rank from XP, capped by accuracy: beating many bosses on lucky guesses does not make a Final Boss."""
+    idx = max(i for i, r in enumerate(RANKS) if st["xp"] >= r[0])
+    n = len(st["log"])
+    if n:
+        acc = sum(1 for h in st["log"] if h["result"] == "right") / n
+        idx = min(idx, next(cap for need, cap in ACC_CAP if acc >= need))
+    return RANKS[idx][2 if zh else 1]
 
 
 def is_zh(st):
+    if st.get("lang") in ("zh", "en"):
+        return st["lang"] == "zh"
     text = " ".join(b["name"] for b in st["bosses"].values()) + " ".join(h["q"] for h in st["log"])
     return sum(1 for ch in text if "一" <= ch <= "鿿") > 0.15 * max(len(text), 1)
 
@@ -67,7 +74,7 @@ def line(st):
     alive = [t for t, b in st["bosses"].items() if b["hp"] > 0]
     hearts = "♥" * st["hearts"] + "♡" * (HEARTS - st["hearts"])
     bosses = " · ".join(f"{t} {'✔' if b['hp'] <= 0 else str(b['hp']) + '/' + str(BOSS_HP)}" for t, b in st["bosses"].items())
-    print(f"BATTLE: {hearts} · combo {st['combo']} · XP {st['xp']} · {rank(st['xp'], zh)}")
+    print(f"BATTLE: {hearts} · combo {st['combo']} · XP {st['xp']} · {rank(st, zh)}")
     print(f"BOSSES: {bosses}")
     if st["hearts"] <= 0:
         print("RESULT: DEFEAT - out of hearts. Run `game.py card`, then offer a re-drill of the mistakes and a rematch.")
@@ -88,6 +95,8 @@ def cmd_start(args):
     names = {k.strip(): v.strip() for k, v in names.items()}
     st = {"started": dt.datetime.now().isoformat(timespec="seconds"), "hearts": HEARTS, "combo": 0, "best_combo": 0, "xp": 0,
           "bosses": {t: {"name": names.get(t) or boss_name(t, manifest[t]), "hp": BOSS_HP} for t in tags}, "log": []}
+    if args.lang:
+        st["lang"] = args.lang
     save(out, st)
     print(f"GAME: OK - battle started against {len(tags)} bosses")
     line(st)
@@ -123,13 +132,16 @@ def cmd_hit(args):
         st["hearts"] -= 1
     st["best_combo"] = max(st["best_combo"], st["combo"])
     boss["hp"] = max(boss["hp"] - dmg, 0)
+    healed = False
     if boss["hp"] == 0 and dmg:
         st["xp"] += 100
+        healed = st["hearts"] < HEARTS
+        st["hearts"] = min(st["hearts"] + 1, HEARTS)
     st["log"].append({"boss": args.boss, "q": args.q, "result": args.result, "src": refs, "dmg": dmg, "crit": crit})
     save(out, st)
     track.append(out, [track.entry(args.q, args.result, refs, args.note, "battle")])
     what = {"right": f"{'CRITICAL ' if crit else ''}HIT -{dmg}", "partial": f"GLANCING HIT -{dmg}", "wrong": "MISS - you lose a heart"}[args.result]
-    print(f"TURN: {what}" + (f" · {args.boss} DEFEATED +100 XP" if boss["hp"] == 0 and dmg else ""))
+    print(f"TURN: {what}" + (f" · {args.boss} DEFEATED +100 XP" + (" · +1 heart" if healed else "") if boss["hp"] == 0 and dmg else ""))
     if args.result != "right":
         print(f"TELL: the correct point in one line, and the page to reread ({', '.join(refs)}).")
     line(st)
@@ -140,7 +152,10 @@ def cmd_status(args):
 
 
 def cmd_card(args):
-    import typst
+    try:
+        import typst
+    except ImportError:
+        sys.exit("GAME: FAIL - the card needs the typst package. Run: pip install typst")
 
     out = Path(args.out)
     st = load(out)
@@ -170,7 +185,7 @@ def cmd_card(args):
 #set page(width: 520pt, height: auto, margin: 26pt, fill: gradient.linear(rgb("#0b1026"), rgb("#1e1b4b"), rgb("#3b0764"), angle: 60deg))
 #set text(font: ("Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "DejaVu Sans", "Droid Sans Fallback"), fill: rgb("#e2e8f0"), size: 11pt, lang: "{'zh' if zh else 'en'}")
 #grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
-  [#text(size: 11pt, fill: rgb("#a5b4fc"), weight: "bold")[{T("BOSS BATTLE REPORT", "Boss 战 · 战报")}] \\ #text(size: 27pt, weight: "bold", fill: white)[{rank(st["xp"], zh)}]],
+  [#text(size: 11pt, fill: rgb("#a5b4fc"), weight: "bold")[{T("BOSS BATTLE REPORT", "Boss 战 · 战报")}] \\ #text(size: 27pt, weight: "bold", fill: white)[{rank(st, zh)}]],
   box(fill: rgb("{vcol}"), radius: 8pt, inset: (x: 12pt, y: 7pt), text(fill: white, weight: "bold", size: 15pt)[{verdict}]))
 #v(8pt)
 #box(width: 100%, radius: 10pt, fill: rgb(255, 255, 255, 16), inset: 12pt, grid(columns: 4, {stat(st["xp"], "XP")}, {stat(f"{acc:.0%}", T("accuracy", "正确率"))}, {stat(st["best_combo"], T("best combo", "最高连击"))}, {stat(f"{down}/{len(st['bosses'])}", T("bosses down", "击败 Boss"))}))
@@ -197,7 +212,7 @@ def cmd_card(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("start"); s.add_argument("--out", default="cram_out"); s.add_argument("--bosses"); s.add_argument("--names", help='boss names: "L3=Name;L5=Name"'); s.set_defaults(fn=cmd_start)
+    s = sub.add_parser("start"); s.add_argument("--out", default="cram_out"); s.add_argument("--bosses"); s.add_argument("--names", help='boss names: "L3=Name;L5=Name"'); s.add_argument("--lang", choices=["zh", "en"], help="language of the status lines and the card (default: guessed from boss names)"); s.set_defaults(fn=cmd_start)
     h = sub.add_parser("hit"); h.add_argument("--out", default="cram_out"); h.add_argument("--boss", required=True)
     h.add_argument("--q", required=True); h.add_argument("--result", required=True); h.add_argument("--src", required=True)
     h.add_argument("--note", default=""); h.set_defaults(fn=cmd_hit)

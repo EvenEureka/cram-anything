@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 (2026-12-07)
+
+First boss battle played in a real Claude Code session, and the fixes it led to.
+
+- Defeating a boss gives one heart back. With the old rules a student who gets 70% right won a 10-lecture battle 38% of the time; now 94%. A student at 50% still loses most of them.
+- Ranks are capped by accuracy, so the top rank needs 85% right and not just many bosses.
+- `game.py start --lang zh|en` sets the language of ranks and the card when the student and the slides use different languages.
+- A clear message when the card cannot be drawn because `typst` is missing.
+- Demo animation in the README, made from the transcript of that session.
+
 ## 1.1.0 (2026-12-06)
 
 Studying that is fun to finish.

@@ -57,6 +57,11 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
 
 ## 🎮 Make It Fun
 
+<div align="center">
+<img src="docs/img/demo_battle_en.gif" alt="A boss battle on MIT 6.006 lecture 3: a hit, a miss that costs a heart, a refused request to be marked right, and the final card" width="780">
+<br><sub>A boss battle played in Claude Code on MIT 6.006 lecture 3. Lines are shortened and translated from the Chinese session; the scores are the ones the script printed.</sub>
+</div>
+
 <table>
   <tr>
     <td width="33%" align="center"><img src="docs/img/tile_battle_en.png" alt="⚔️ Boss battle"><br><b>⚔️ Boss battle</b><br><sub>Each lecture is a boss. Finish with a card to share</sub></td>

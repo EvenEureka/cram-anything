@@ -57,6 +57,11 @@ Cram-Anything 把你已经在用的编程智能体变成一位只读你自己课
 
 ## 🎮 好玩的模式
 
+<div align="center">
+<img src="docs/img/demo_battle_zh.gif" alt="在 MIT 6.006 第 3 讲上的一场 Boss 战：命中、答错掉一颗心、拒绝“直接算我答对”、最后的战报卡" width="780">
+<br><sub>在 Claude Code 里用 MIT 6.006 第 3 讲打的一场 Boss 战。对话有删减，分数是脚本当时打印的原数。</sub>
+</div>
+
 <table>
   <tr>
     <td width="33%" align="center"><img src="docs/img/tile_battle_zh.png" alt="⚔️ Boss 战"><br><b>⚔️ Boss 战</b><br><sub>每一讲是一个 Boss，打完得到一张可分享的战报</sub></td>

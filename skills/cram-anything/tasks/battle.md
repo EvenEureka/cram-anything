@@ -14,6 +14,10 @@ Give each boss a name that fits its lecture; it appears on the card:
 python SKILL/scripts/game.py start --out cram_out --names "L3=The Sorting Hydra;L5=Lord of Linear Time"
 ```
 
+Add `--lang zh` or `--lang en` to match the language the student writes in, and
+name the bosses in that language. Ranks and the card follow it, even when the
+slides are in another language.
+
 Fight one boss until it falls, in lecture order, unless the student picks.
 
 Each turn:
@@ -38,7 +42,9 @@ Each turn:
 
 Rules the script applies: right = 34 damage, partial = 17, wrong = lose a
 heart. Three right in a row starts a combo: every further right answer is a
-critical hit for 50. Defeating a boss gives 100 XP.
+critical hit for 50. Defeating a boss gives 100 XP. It also gives one heart back,
+up to five. Ranks come from XP, capped by accuracy: the top rank needs 85%
+right, the one below 70%, the one below that 50%.
 
 The battle ends on `RESULT: VICTORY` or `RESULT: DEFEAT`. Then:
 
