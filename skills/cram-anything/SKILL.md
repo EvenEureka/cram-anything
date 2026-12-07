@@ -5,14 +5,15 @@ description: >
   PDFs, slides, notes). Makes a cheatsheet that fits the allowed pages
   exactly, a mock exam with answer key, Anki flashcards, lecture notes, a mind
   map and a day-by-day study plan; grades answers, keeps a mistake log and
-  re-drills weak spots; quizzes the student in chat, explains topics and
-  coaches homework with hints. Everything is cited to a source page. Use when
+  re-drills weak spots; quizzes the student in chat, runs a mock oral exam
+  with spoken answers, explains topics and coaches homework with hints. Everything is cited to a source page. Use when
   the user says "cram", "make a cheatsheet", "exam review", "mock exam",
   "flashcards", "study notes", "mind map", "study plan", "quiz me", "grade my
   answers", "explain lecture 5", "help me with this problem", "期末复习",
   "做小抄", "出模拟卷", "整理笔记", "思维导图", "复习计划", "错题本", "抽问我",
   "讲给我听", "这道题不会", "boss battle", "Boss 战", "exam tomorrow", "临时抱佛脚",
-  "roast me", or points at a folder of course materials.
+  "roast me", "oral exam", "viva", "mock interview on this course", "口试",
+  "模拟口试", "模拟答辩", "语音回答", or points at a folder of course materials.
 ---
 
 # Cram-Anything
@@ -34,6 +35,7 @@ skill's directory (`${CLAUDE_SKILL_DIR}`).
 | A schedule up to the exam | `SKILL/tasks/plan.md` | `plan.md`, `plan.ics` |
 | Their answers graded, mistakes tracked | `SKILL/tasks/grade.md` | `mistakes.md`, `weak.pdf` |
 | To be quizzed in the chat | `SKILL/tasks/quiz.md` | a score and what to restudy |
+| A mock oral exam, answers by voice or typing ("oral exam", "viva", "口试", "模拟答辩") | `SKILL/tasks/oral.md` | `oral_report.md`: marks, delivery, pages to reread |
 | The quiz as a game ("boss battle", "Boss 战") | `SKILL/tasks/battle.md` | `battle_card.png` to share |
 | Help with hours left ("exam tomorrow", "临时抱佛脚") | `SKILL/tasks/panic.md` | `panic.pdf`: memorise / glance / let go |
 | A topic explained, or help with a problem | `SKILL/tasks/tutor.md` | understanding |

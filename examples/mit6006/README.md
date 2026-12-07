@@ -24,3 +24,7 @@ Also here: `cram_out/notes.md` + `notes.pdf` (study notes), `map.pdf` (mind map)
 `cram_out/graded.tsv`, `progress.jsonl` and `mistakes.md` hold a **simulated** set of student answers (9 questions, 4 still open), there to show the mistake log.
 
 Fun modes: `cram_out/battle_card.png` is the card from a **simulated** boss battle on lectures 3 and 5 (state in `battle.json`), `cram_out/panic.pdf` is a last-90-minutes sheet, and `sheet_dark.pdf` is the cheatsheet in the dark theme. The panic sheet and the battle were produced by a fresh agent that read only `SKILL.md`.
+
+## Oral exam
+
+`cram_out/oral_report.md` and `oral.json` come from a mock oral exam on lecture 5 run in a real Claude Code session on 2026-12-07. The answers were typed by a test student and the exam was closed after two questions, so the report has no delivery section.

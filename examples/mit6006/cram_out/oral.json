@@ -1,0 +1,39 @@
+{
+ "started": "2026-12-07T12:49:19",
+ "minutes": 10,
+ "lang": "zh",
+ "lectures": [
+  "L5"
+ ],
+ "items": [
+  {
+   "q": "Derive the Omega(n log n) comparison sort lower bound via decision tree",
+   "src": [
+    "L5 p2"
+   ],
+   "scores": {
+    "accuracy": 3,
+    "depth": 2,
+    "clarity": 3
+   },
+   "followups": 1,
+   "note": "Got decision tree, n! leaves, height >= log L. Could not show log(n!) = Omega(n log n) (n! >= (n/2)^(n/2)); did not answer why binary tree/constant branching matters.",
+   "heard": []
+  },
+  {
+   "q": "Explain counting sort, what it adds over direct access array sort, and why stability matters for radix sort",
+   "src": [
+    "L5 p3"
+   ],
+   "scores": {
+    "accuracy": 3,
+    "depth": 3,
+    "clarity": 3
+   },
+   "followups": 1,
+   "note": "Chains for duplicates + stability correct; stability keeps earlier (least significant) digit sorts intact, correct. Did not say sort order is least to most significant digit, nor complexity n+u, nor why direct access sort fails on duplicates (overwrite).",
+   "heard": []
+  }
+ ],
+ "heard": []
+}

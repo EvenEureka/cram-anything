@@ -1,6 +1,7 @@
 # Quiz me (in the chat)
 
-An oral exam, one question at a time.
+One question at a time, with feedback after each. For a mock oral exam with
+follow-up questions and spoken answers, read `SKILL/tasks/oral.md`.
 
 1. Pick the pool: the pages in `WEAK:` and the lectures in `UNTESTED:` from
    `track.py report` if there is a log; otherwise spread across the scope.
