@@ -1,0 +1,22 @@
+[
+{"id":1,"queries":["GUI agents click fake dialog boxes","pop-up injection attack computer use agents","deceptive popup attack success rate"]},
+{"id":2,"queries":["GPT-3.5-Turbo accuracy no retrieval oracle document","RAG closed-book versus gold passage accuracy","retrieval augmented generation no documents oracle baseline"]},
+{"id":3,"queries":["chunk context awareness without LLM call","contextual chunking embeddings late chunking","contextual retrieval chunk prepend document context"]},
+{"id":4,"queries":["open-source coding agent step JSON file","mini-swe-agent trajectory loop detection repeated actions","terminate run agent repeats same action"]},
+{"id":5,"queries":["small curated trajectories outperform 10,000 training","LIMI less is more agentic trajectories","few hand-picked demonstrations beat large dataset agent SFT"]},
+{"id":6,"queries":["collaborative coding benchmark 12 libraries 4 languages","single agent versus two agents coordination coding","multi-agent collaboration coding benchmark cooperation gap"]},
+{"id":7,"queries":["optimizing benchmark score Goodhart's law","when a measure becomes a target","reward hacking benchmark overfitting essay example"]},
+{"id":8,"queries":["negative log likelihood loss next token probability 0.0124","cross-entropy loss example true token probability","language model training loss -log p"]},
+{"id":9,"queries":["memory conflict detection background step operations","memory update ADD UPDATE DELETE NOOP","mem0 memory consolidation conflict resolution"]},
+{"id":10,"queries":["proactive assistant decide interrupt user suggestion","proactive agent interruption cost benefit threshold","when to intervene user attention utility"]},
+{"id":11,"queries":["Wooldridge Jennings 1995 agent definition","agent properties autonomy reactivity pro-activeness social ability","what is an agent weak notion of agency"]},
+{"id":12,"queries":["plan first then execute instead of reasoning each observation","plan-and-execute versus ReAct benefits","ReWOO planner worker decoupled planning"]},
+{"id":13,"queries":["DeepSeek V3 pretraining tokens","DeepSeek-V3 SFT samples number","DeepSeek V3 training data trillion tokens instruction examples"]},
+{"id":14,"queries":["agent as judge explores workspace","agent-as-a-judge accuracy cost versus LLM-as-a-judge","judge inspects environment not just final output"]},
+{"id":15,"queries":["all rollouts same reward","GRPO zero advantage identical rewards group","dynamic sampling filter groups no gradient signal"]},
+{"id":16,"queries":["on-policy distillation student samples teacher logprob","reverse KL distillation compared to RL","teacher per-token log probability reward student rollouts"]},
+{"id":17,"queries":["hybrid search combine BM25 and vector retrieval","reciprocal rank fusion","merge lexical and dense results score normalization"]},
+{"id":18,"queries":["Toolformer filter sampled API calls","Toolformer self-supervised loss reduction filtering","language model teaches itself to use tools"]},
+{"id":19,"queries":["HumanEval number of problems","HumanEval unit tests pass@k functional correctness","code generation benchmark 164 programming problems"]},
+{"id":20,"queries":["code as agent action instead of JSON","CodeAct executable Python actions benefits","code actions composability loops variables tool calling"]}
+]

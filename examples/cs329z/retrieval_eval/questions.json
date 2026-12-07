@@ -1,0 +1,186 @@
+[
+ {
+  "id": 1,
+  "lang": "en",
+  "question": "How often do GUI agents click on fake dialog boxes that are injected to trick them?",
+  "answer": "GPT-4o-based GUI agents click the fake pop-up 90%+ of the time (another slide reports an 87% attack success rate).",
+  "gold": [
+   "L17 p35",
+   "L1 p66"
+  ]
+ },
+ {
+  "id": 2,
+  "lang": "en",
+  "question": "When a retrieval-augmented setup is compared with giving the model no documents at all versus handing it only the relevant document, what accuracy does GPT-3.5-Turbo get in each case?",
+  "answer": "About 56% with no documents (closed-book) and about 88.5% with only the relevant document (oracle).",
+  "gold": [
+   "L4 p6"
+  ]
+ },
+ {
+  "id": 3,
+  "lang": "en",
+  "question": "How can you give each chunk of a document awareness of its surrounding context without calling an LLM per chunk?",
+  "answer": "Embed the whole document with a long-context encoder, then mean-pool the token vectors inside each chunk's span (late chunking).",
+  "gold": [
+   "L3 p30"
+  ]
+ },
+ {
+  "id": 4,
+  "lang": "en",
+  "question": "Which open-source coding harness records every step as a separate JSON file and ends a run automatically when the agent keeps doing the same thing, and after how many repeats?",
+  "answer": "OpenHands; its stuck detector ends the run after 4 repeats of the same action and result.",
+  "gold": [
+   "L5 p83"
+  ]
+ },
+ {
+  "id": 5,
+  "lang": "en",
+  "question": "A tiny hand-picked set of agent training trajectories reportedly outperformed a model trained on 10,000. How many trajectories was that and what were the scores?",
+  "answer": "78 curated trajectories scored 73.5% on AgencyBench versus 47.8% for the model trained on 10,000.",
+  "gold": [
+   "L12 p12",
+   "L12 p54"
+  ]
+ },
+ {
+  "id": 6,
+  "lang": "en",
+  "question": "In the benchmark of collaborative coding tasks over 12 libraries and 4 languages, how did one agent doing both tasks compare with two agents coordinating?",
+  "answer": "A single agent solving both tasks did better than two coordinating agents.",
+  "gold": [
+   "L8 p75"
+  ]
+ },
+ {
+  "id": 7,
+  "lang": "en",
+  "question": "Why is it risky to treat a benchmark score as the thing you optimize directly, and what is the essay example?",
+  "answer": "When a measure becomes a target it stops being a good measure; grading essays by length gets you long essays, not necessarily good ones (Goodhart's Law).",
+  "gold": [
+   "L13 p28"
+  ]
+ },
+ {
+  "id": 8,
+  "lang": "en",
+  "question": "In the language-model training example where the true next token had probability 0.0124, what value does the negative-log loss come out to?",
+  "answer": "Loss = -log(0.0124) = 1.907.",
+  "gold": [
+   "L2 p99"
+  ]
+ },
+ {
+  "id": 9,
+  "lang": "en",
+  "question": "When a memory layer runs a background step that detects conflicts between stored memories, which four operations can it choose from?",
+  "answer": "ADD, UPDATE, DELETE, and NOOP (Mem0).",
+  "gold": [
+   "L7 p64"
+  ]
+ },
+ {
+  "id": 10,
+  "lang": "en",
+  "question": "How does a proactive assistant decide whether to interrupt the user with a suggestion, and which quantities enter the comparison?",
+  "answer": "It interrupts when the expected utility of interrupting (confidence times benefit minus the cost of an unhelpful suggestion) exceeds the expected utility of staying quiet (cost of a missed helpful suggestion).",
+  "gold": [
+   "L19 p27"
+  ]
+ },
+ {
+  "id": 11,
+  "lang": "en",
+  "question": "What four properties did Wooldridge and Jennings use in 1995 to say what makes something an agent?",
+  "answer": "Autonomy, social ability, reactivity and proactivity.",
+  "gold": [
+   "L1 p21"
+  ]
+ },
+ {
+  "id": 12,
+  "lang": "en",
+  "question": "What is the benefit of having the model write a full plan first and run it afterwards, instead of reasoning after every tool observation?",
+  "answer": "Planning first and then executing gives higher accuracy with fewer tokens (ReWOO).",
+  "gold": [
+   "L6 p49"
+  ]
+ },
+ {
+  "id": 13,
+  "lang": "zh",
+  "question": "DeepSeek v3 的预训练用了多少 token，SFT 用了多少条样本？",
+  "answer": "预训练 14.8T tokens，SFT 约 1.5M 条样本（v3.2 的 RL 任务提示为 85k）。",
+  "gold": [
+   "L11 p18"
+  ]
+ },
+ {
+  "id": 14,
+  "lang": "zh",
+  "question": "让评审模型自己去工作区里探查，而不是只读最终输出，和普通 LLM 评审比准确度和成本差多少？",
+  "answer": "与人类专家一致率约 90%（普通 LLM 评审约 70%），且比三位专家小组节省约 97% 的时间和成本（Agent-as-a-Judge）。",
+  "gold": [
+   "L15 p66",
+   "L15 p67"
+  ]
+ },
+ {
+  "id": 15,
+  "lang": "zh",
+  "question": "做 RL 的时候，如果一组 rollout 的奖励全都一样会怎么样？",
+  "answer": "一组内所有 rollout 奖励相同时优势为零、没有梯度，模型学不到东西（DAPO 因此持续采样直到凑满奖励有差异的 prompt）。",
+  "gold": [
+   "L12 p25"
+  ]
+ },
+ {
+  "id": 16,
+  "lang": "zh",
+  "question": "学生模型自己采样回答、再用老师的 logprob 来打分的这种蒸馏，和直接做 RL 比效果怎么样？",
+  "answer": "on-policy distillation 比 RL 更高效，并且训练出的模型更好。",
+  "gold": [
+   "L9 p103"
+  ]
+ },
+ {
+  "id": 17,
+  "lang": "zh",
+  "question": "混合检索里怎么把 BM25 和向量检索两路结果合并？为什么不直接加分数？",
+  "answer": "用 reciprocal rank fusion：按排名而不是原始分数合并，RRF(d)=Σ1/(k+rank)，k=60，不需要针对语料调参，可融合任意数量检索器。",
+  "gold": [
+   "L3 p49"
+  ]
+ },
+ {
+  "id": 18,
+  "lang": "zh",
+  "question": "Toolformer 是怎么筛选自己采样出来的 API 调用的？",
+  "answer": "执行调用后比较加入调用及其结果与不调用（或只调用不带结果）时后续 token 的加权交叉熵损失，损失下降超过阈值 τ_f 才保留。",
+  "gold": [
+   "L4 p26",
+   "L4 p27"
+  ]
+ },
+ {
+  "id": 19,
+  "lang": "zh",
+  "question": "HumanEval 一共有多少道题，是怎么自动判断代码对不对的？",
+  "answer": "164 道原创编程题，用单元测试验证生成的独立 Python 函数的正确性，而不是比较代码相似度。",
+  "gold": [
+   "L18 p31"
+  ]
+ },
+ {
+  "id": 20,
+  "lang": "zh",
+  "question": "把代码当作 agent 的动作（而不是 JSON 动作）有什么好处？",
+  "answer": "Code as action 成功率更高，并且用更少的轮数完成任务（CodeAct）。",
+  "gold": [
+   "L6 p46"
+  ]
+ }
+]

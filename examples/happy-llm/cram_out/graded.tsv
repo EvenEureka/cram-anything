@@ -1,0 +1,14 @@
+Layer Norm 与 Batch Norm 的区别	right	L2 p10	
+ALBERT 的 SOP 负例怎样构造	wrong	L3 p4	选了“从另一篇文档抽一句”，把 NSP 的负例当成了 SOP 的
+LayerNorm 的位置：论文配图与源码	right	L2 p16	
+LLM 幻觉能否根除	right	L4 p4	
+CLM 相对 MLM 的特点	right	L3 p8	
+VSM 稀疏率计算	right	L1 p15	
+写出 3×3 掩码矩阵并说明作用	partial	L2 p5	矩阵写对了，但没说出可以并行训练这个好处
+多头注意力的头维度与整数倍要求	right	L2 p6	
+MLM 的 15% / 80-10-10 计算与目的	partial	L3 p2	数量算对了，把“保持不变”和“随机替换”的目的说反了
+ALBERT Embedding 分解前后的参数量	wrong	L3 p4	分解后只算了 V×E，漏掉 E×H
+Scaling Law 的 token 比例	right	L4 p6	
+ZeRO 三个级别各分片什么	wrong	L4 p6	把 ZeRO-2 和 ZeRO-3 分片的对象记反了
+多轮对话样本的三种构造方式	right	L4 p7	
+PPO 的四个模型与更新对象	partial	L4 p8	四个模型说对了，但以为 Reward 模型也更新

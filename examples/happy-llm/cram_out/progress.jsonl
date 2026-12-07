@@ -1,0 +1,15 @@
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "Layer Norm 与 Batch Norm 的区别", "result": "right", "src": ["L2 p10"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "ALBERT 的 SOP 负例怎样构造", "result": "wrong", "src": ["L3 p4"], "note": "选了“从另一篇文档抽一句”，把 NSP 的负例当成了 SOP 的"}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "LayerNorm 的位置：论文配图与源码", "result": "right", "src": ["L2 p16"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "LLM 幻觉能否根除", "result": "right", "src": ["L4 p4"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "CLM 相对 MLM 的特点", "result": "right", "src": ["L3 p8"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "VSM 稀疏率计算", "result": "right", "src": ["L1 p15"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "写出 3×3 掩码矩阵并说明作用", "result": "partial", "src": ["L2 p5"], "note": "矩阵写对了，但没说出可以并行训练这个好处"}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "多头注意力的头维度与整数倍要求", "result": "right", "src": ["L2 p6"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "MLM 的 15% / 80-10-10 计算与目的", "result": "partial", "src": ["L3 p2"], "note": "数量算对了，把“保持不变”和“随机替换”的目的说反了"}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "ALBERT Embedding 分解前后的参数量", "result": "wrong", "src": ["L3 p4"], "note": "分解后只算了 V×E，漏掉 E×H"}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "Scaling Law 的 token 比例", "result": "right", "src": ["L4 p6"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "ZeRO 三个级别各分片什么", "result": "wrong", "src": ["L4 p6"], "note": "把 ZeRO-2 和 ZeRO-3 分片的对象记反了"}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "多轮对话样本的三种构造方式", "result": "right", "src": ["L4 p7"], "note": ""}
+{"time": "2026-12-06T22:22:01", "kind": "exam", "q": "PPO 的四个模型与更新对象", "result": "partial", "src": ["L4 p8"], "note": "四个模型说对了，但以为 Reward 模型也更新"}
+{"time": "2026-12-06T22:22:01", "kind": "quiz", "q": "ALBERT 的 SOP 负例怎样构造", "result": "right", "src": ["L3 p4"], "note": ""}

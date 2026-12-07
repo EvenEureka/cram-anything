@@ -1,0 +1,22 @@
+# Example: MIT 6.006, Lectures 1–5
+
+Input: the five lecture-note PDFs for Lectures 1–5 of
+[6.006 Introduction to Algorithms, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)
+by Erik Demaine, Jason Ku and Justin Solomon, MIT OpenCourseWare.
+
+Output, in `cram_out/`:
+
+| File | What |
+|---|---|
+| `cheatsheet.pdf` | one landscape page, 16 topic blocks, 65 page citations |
+| `exam.pdf`, `exam_answers.pdf` | 9-question mock exam and its answer key |
+| `cards.tsv` | 22 Anki flashcards |
+
+The lecture PDFs are not stored in this repository. Download them from the
+course page into `materials/` to rebuild.
+
+The lecture notes are licensed CC BY-NC-SA 4.0 by MIT OpenCourseWare. The
+files in `cram_out/` are derived from them and are shared under the same
+licence.
+
+Also here: `cram_out/notes.md` + `notes.pdf` (study notes), `map.pdf` (mind map) and `plan.md` + `plan.ics` (a study plan for an exam on 2026-12-15 with one blocked day). These three were produced by a fresh agent that read only `SKILL.md`, as a test of the instructions.

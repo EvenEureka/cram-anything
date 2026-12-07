@@ -1,0 +1,34 @@
+中文分词为什么是中文 NLP 的首要步骤？	中文词与词之间没有空格；分错会连带影响词性标注、实体识别和句法分析。	L1 p5
+子词切分解决什么问题？列出四种方法。	罕见词和未见词带来的稀疏问题。BPE、WordPiece、Unigram、SentencePiece。	L1 p6
+抽取式摘要和生成式摘要的区别？	抽取式直接选原文句子，准确但可能不流畅；生成式改写生成新内容，更难。	L1 p11
+向量空间模型（VSM）的三个缺陷？	数据稀疏、维数灾难、独立性假设忽略词序和上下文。	L1 p15
+N-gram 基于什么假设？	马尔可夫假设：一个词的概率只依赖它前面的 N-1 个词。	L1 p16
+CBOW 和 Skip-Gram 的区别？	CBOW 用上下文预测目标词，适合小数据集；Skip-Gram 用目标词预测上下文，大语料上更好。	L1 p17
+ELMo 相对 Word2Vec 的进步是什么？	用双向 LSTM 得到动态词向量，解决一词多义；首次引入预训练思想。	L1 p18
+RNN/LSTM 的两大缺陷？	依序计算，无法并行；难以捕捉长序列中的远距离关系。	L2 p1
+注意力计算公式？	softmax(QK^T / sqrt(d_k)) V	L2 p2
+注意力分数为什么要除以 sqrt(d_k)？	d_k 较大时点积差异过大，softmax 后梯度不稳定。	L2 p2
+自注意力中的 Q、K、V 从哪里来？	同一个输入分别乘 Wq、Wk、Wv。	L2 p4
+掩码自注意力的掩码矩阵长什么样？	上三角矩阵：上三角为 -inf，其余为 0；加到分数上再做 softmax。	L2 p5
+多头注意力对隐藏维度有什么要求？	隐藏维度必须是头数的整数倍，head_dim = dim / n_heads。	L2 p6
+Layer Norm 和 Batch Norm 的区别？	公式相同；BN 在 mini-batch 上统计，LN 在单个样本上统计。	L2 p10
+Decoder 层由哪三部分组成？	掩码自注意力；多头注意力（Q 来自上一层，K、V 来自 Encoder 输出）；前馈网络。	L2 p13
+为什么需要位置编码？	注意力里各位置平等，不加位置信息时“我喜欢你”和“你喜欢我”的计算结果相同。	L2 p15
+原始 Transformer 是 Pre-Norm 还是 Post-Norm？	论文配图是 Post-Norm，源码实际是 Pre-Norm。	L2 p16
+BERT 的 MLM 遮蔽策略？	选 15% 的 token：80% 换成 MASK，10% 随机替换，10% 保持不变。	L3 p2
+BERT-base 和 BERT-large 的规模？	base：12 层、768 维、110M；large：24 层、1024 维、340M。	L3 p2
+RoBERTa 相对 BERT 的三项改动？	去掉 NSP 并改用动态遮蔽；更大数据（160GB）、更大批次（8K）、更长训练；更大的 BPE 词表（50K）。	L3 p3
+ALBERT 的三项优化？	Embedding 分解、跨层参数共享、用 SOP 替换 NSP。	L3 p4
+ALBERT 为什么没有取代 BERT？	参数少但计算量没降，训练和推理都更慢。	L3 p4
+T5 的核心思想？	把所有 NLP 任务统一成 text-to-text，用任务前缀区分。	L3 p6
+GPT-1、GPT-2、GPT-3 的参数量？	0.12B、1.5B、175B。	L3 p8
+GLM 的预训练任务？	自回归空白填充：遮蔽连续一段 token，结合 MLM 和 CLM。	L3 p10
+区分 LLM 和 PLM 最显著的特征？	涌现能力：同架构同任务，小模型上不明显、大模型上突出的能力。	L4 p3
+什么是上下文学习？	给出指令或少量示例，模型不更新参数就能完成任务。	L4 p3
+Scaling Law 给出的 token 与参数比例？	训练 token 数约为参数量的 1.7 倍；LLaMA 主张 20 倍。	L4 p6
+数据并行和模型并行的区别？	数据并行：模型单卡放得下，各卡跑不同批次再汇总梯度。模型并行：单卡放不下，按层拆到多卡。	L4 p6
+ZeRO-1、2、3 各分片什么？	ZeRO-1 分片 Adam 状态；ZeRO-2 再加梯度；ZeRO-3 再加模型参数。	L4 p6
+SFT 中哪部分不计算 loss？	instruction 和 input 部分不计，只对 output 计算。	L4 p7
+RLHF 的奖励模型为什么用排序标注而不是打分？	不同标注者的价值观有差异，直接打分不一致。	L4 p8
+PPO 的四个模型中哪些被更新？	只更新 Actor 和 Critic；Ref 和 Reward 不更新。	L4 p8
+DPO 相比 PPO 的优势？	转成监督学习，不需要奖励模型和强化学习，只要两个 LLM。	L4 p8

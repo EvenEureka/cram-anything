@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//cram-anything//plan//EN
+BEGIN:VEVENT
+UID:540753136c8e79eb@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Lecture 1: write the Word-RAM definition and the birthday-match induction proof from memory (90 min)
+DESCRIPTION:L1 p2\, L1 p3
+END:VEVENT
+BEGIN:VEVENT
+UID:38f7e67e469a6870@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Lecture 1: redo the O(n^2) running-time sum for birthday_match by hand (30 min)
+DESCRIPTION:L1 p4
+END:VEVENT
+BEGIN:VEVENT
+UID:6593237c358e243a@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Lecture 2: fill the operation-cost table for array\, linked list and dynamic array from memory (120 min)
+DESCRIPTION:L2 p2\, L2 p3\, L2 p4
+END:VEVENT
+BEGIN:VEVENT
+UID:7309b4809200d4c1@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Lecture 3: redo the selection\, insertion and merge sort recurrences with substitution and a tree (120 min)
+DESCRIPTION:L3 p3\, L3 p4\, L3 p5
+END:VEVENT
+BEGIN:VEVENT
+UID:619dfc11213e5ebc@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Lecture 4: derive the expected chain length 1+(n-1)/m for a universal hash family (120 min)
+DESCRIPTION:L4 p4
+END:VEVENT
+BEGIN:VEVENT
+UID:0f597ebd1fd51984@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Lecture 5: sort [17\, 3\, 24\, 22\, 12] with radix sort by hand and explain why stability matters (120 min)
+DESCRIPTION:L5 p3\, L5 p4
+END:VEVENT
+BEGIN:VEVENT
+UID:cad57e1e7507c0b3@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Sit the mock exam on lectures 1-5\, timed (120 min)
+DESCRIPTION:L1 p2\, L3 p5\, L4 p4\, L5 p4
+END:VEVENT
+BEGIN:VEVENT
+UID:e51c47ad134d8723@cram-anything
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Redo every mistake from the mock exam and write the cheatsheet from memory (90 min)
+DESCRIPTION:L3 p5\, L4 p3\, L5 p4
+END:VEVENT
+END:VCALENDAR

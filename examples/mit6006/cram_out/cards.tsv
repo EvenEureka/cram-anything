@@ -1,0 +1,22 @@
+When does an algorithm "solve" a problem?	When it returns a correct output for every problem input.	L1 p1
+What does "efficient" mean in 6.006?	Running time polynomial in the input size.	L1 p2
+Word-RAM: how large must the word size w be?	w ≥ log2(n), so any memory address fits in one word.	L1 p3
+Sequence vs Set interface	Sequence: extrinsic order (ith item). Set: intrinsic order by unique key.	L2 p1; L2 p2
+Stack and queue as Sequence special cases	Stack: insert_last + delete_last. Queue: insert_last + delete_first.	L2 p1
+Linked list: cost of get_at(i) and insert_first(x)	get_at is O(n); insert_first is Θ(1).	L2 p3
+Define amortized cost T(n)	Any k operations cost at most k·T(n) in total; a single one may cost more.	L2 p4
+Dynamic array: when to shrink, and to what?	When fill ratio r < r_d, resize to ratio r_i with r_d < r_i (e.g. 1/4 and 1/2).	L2 p4
+In place vs destructive sort	Destructive overwrites A. In place uses O(1) extra space. In place implies destructive.	L3 p2
+Solve T(n) = T(n-1) + Θ(n)	Θ(n²) (selection sort, insertion sort).	L3 p3; L3 p4
+Solve T(n) = 2T(n/2) + Θ(n)	Θ(n log n) (merge sort).	L3 p5
+Which of insertion / selection / merge sort are in place? Stable?	In place: insertion, selection. Stable: insertion, merge. Selection is not stable; merge is not in place.	L5 p4
+Comparison search lower bound	Ω(log n): a binary decision tree needs ≥ n+1 leaves, so height ≥ ⌈lg(n+1)⌉ − 1.	L4 p1-2
+Comparison sort lower bound	Ω(n log n): n! outputs need n! leaves, and log(n!) ≥ log((n/2)^(n/2)).	L5 p2
+Direct access array: time and space	O(1) worst-case find/insert/delete; O(u) space and O(u) order operations.	L4 p2; L4 p4
+Why must collisions exist when m < u?	Pigeonhole: no hash function from u keys to m slots is injective.	L4 p2
+Universal hash function formula	h_ab(k) = ((a·k + b) mod p) mod m, prime p > u, a ≠ 0.	L4 p4
+What does "universal family" guarantee?	For any two distinct keys, Pr over h of a collision is at most 1/m.	L4 p4
+Hash table: find_min cost and why	O(n): keys are stored in no order, so every item must be checked.	L4 p4
+Counting sort vs direct access array sort	Counting sort keeps a chain per slot in insertion order, so repeated keys work and the sort is stable.	L5 p3
+Tuple sort: which key first?	Least significant first, each pass with a stable sort.	L5 p3
+Radix sort running time	O(n + n·log_n(u)); linear when u = O(n^c) for constant c.	L5 p4
