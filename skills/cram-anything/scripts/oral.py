@@ -140,6 +140,25 @@ def record(path: Path, max_seconds, silence, device=None):
     return path
 
 
+def load_audio(path: Path):
+    """Decode any audio file to mono 16 kHz float32. Done here, not by faster-whisper, whose own
+    decoder breaks with some PyAV versions."""
+    import av  # installed with faster-whisper
+    import numpy as np
+
+    resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+    parts = []
+    with av.open(str(path)) as container:
+        for frame in container.decode(audio=0):
+            for out in resampler.resample(frame):
+                parts.append(out.to_ndarray().reshape(-1))
+        for out in resampler.resample(None):  # flush
+            parts.append(out.to_ndarray().reshape(-1))
+    if not parts:
+        sys.exit(f"ORAL: FAIL - no audio in {path}.")
+    return np.concatenate(parts).astype("float32") / 32768.0
+
+
 def count_fillers(text, lang):
     found = {}
     low = text.lower()
@@ -188,8 +207,8 @@ def cmd_listen(args):
         sys.exit("ORAL: FAIL - transcription needs faster-whisper. Run: pip install faster-whisper  "
                  "Or let the student dictate into the chat (the app's microphone button or the system's dictation key).")
     lang = st.get("lang") or None
-    model = WhisperModel(args.model, device="auto", compute_type="int8")
-    segments, info = model.transcribe(str(audio), language=lang, word_timestamps=True, vad_filter=True,
+    model = WhisperModel(args.model, device=args.compute, compute_type="int8")  # cpu by default: a GPU needs extra CUDA libraries
+    segments, info = model.transcribe(load_audio(audio), language=lang, word_timestamps=True, vad_filter=True,
                                       initial_prompt=PROMPT.get(lang or "en"))
     text, words = "", []
     for seg in segments:
@@ -305,6 +324,7 @@ def main():
     l = sub.add_parser("listen"); l.add_argument("--out", default="cram_out"); l.add_argument("--file", help="an audio file instead of the microphone")
     l.add_argument("--max-seconds", type=int, default=120); l.add_argument("--silence", type=float, default=3.0, help="seconds of quiet that end the recording")
     l.add_argument("--model", default="base", help="faster-whisper model: tiny, base, small, medium, large-v3"); l.add_argument("--device", help="input device name or index")
+    l.add_argument("--compute", default="cpu", choices=["cpu", "cuda", "auto"], help="where the speech model runs")
     l.set_defaults(fn=cmd_listen)
     m = sub.add_parser("mark"); m.add_argument("--out", default="cram_out"); m.add_argument("--q", required=True); m.add_argument("--src", required=True)
     for c in CRITERIA:
