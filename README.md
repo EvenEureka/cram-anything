@@ -11,7 +11,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) [![Stars](https://img.shields.io/github/stars/EvenEureka/cram-anything?style=flat-square&color=f59e0b)](https://github.com/EvenEureka/cram-anything/stargazers) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-8b5cf6?style=flat-square)](skills/cram-anything/SKILL.md) [![Typst](https://img.shields.io/badge/Layout-Typst-239dad?style=flat-square)](https://typst.app) [![No server](https://img.shields.io/badge/Server-none-10b981?style=flat-square)](#-how-it-works) [![No API key](https://img.shields.io/badge/Extra_API_key-none-10b981?style=flat-square)](#-how-it-works) [![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 
-[Features](#-key-features) · [Gallery](#-what-you-get) · [Fun Modes](#-make-it-fun) · [Get Started](#-get-started) · [Ten Things to Say](#-ten-things-to-say) · [How It Works](#-how-it-works) · [Examples](#-examples) · [Roadmap](#%EF%B8%8F-roadmap)
+[Features](#-key-features) · [Gallery](#-what-you-get) · [Fun Modes](#-make-it-fun) · [Oral Exam](#-oral-exam) · [Get Started](#-get-started) · [Ten Things to Say](#-ten-things-to-say) · [How It Works](#-how-it-works) · [Examples](#-examples) · [Roadmap](#%EF%B8%8F-roadmap)
 
 </div>
 
@@ -25,6 +25,7 @@
 
 ### 📰 News
 
+- **2026-12-07** 🎤 v1.2: mock oral exam with follow-up questions and spoken answers, in exam or practice mode.
 - **2026-12-06** 🎮 v1.1: boss battle with a shareable card, panic mode, tutor personas, cheatsheet themes.
 - **2026-12-06** 🎓 Cram-Anything is released: ten study tasks in one skill, with examples in English and Chinese.
 
@@ -36,9 +37,10 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
 - **Every line cited to the page** — Each block, question, card and map node carries a tag like `[L3 p2]`. The build fails on a citation that points at a page that does not exist.
 - **Ten study tasks, one skill** — Cheatsheet, mock exam, flashcards, notes, mind map, study plan, grading, mistake log, quiz and tutoring share one set of page-tagged sources.
 - **A loop that follows your mistakes** — Answers are graded and logged. The weakest pages drive the next re-drill sheet, and a mistake answered right leaves the log.
+- **An examiner that listens** — A mock oral exam with follow-up questions. Answer by voice; speech is transcribed on your machine, and the report marks accuracy, depth and clarity.
 - **Studying that is fun to finish** — A boss battle with hearts, combos and a card to share; a panic mode for the last hours; six tutor voices from gentle to roasting.
 - **Whole courses, not just a chapter** — A 16-deck, 1,427-slide course becomes a two-page sheet through parallel per-lecture digests.
-- **Nothing to host** — One folder of instructions and four small scripts. No server, no vector database, no extra API key: the model is the agent you already use.
+- **Nothing to host** — One folder of instructions and six small scripts. No server, no vector database, no extra API key: the model is the agent you already use.
 
 ## 🎬 What You Get
 
@@ -73,10 +75,38 @@ Cram-Anything turns the coding agent you already run into a tutor that works onl
 | You say | What happens |
 |---|---|
 | "Boss battle on lectures 3 and 5" | Each lecture is a boss with 100 HP and you have five hearts. Right answers hit, three in a row start critical hits, wrong answers cost a heart. A script keeps the score, and you finish with `battle_card.png`. |
-| "Mock oral exam on lecture 5, I will answer by voice" | The agent is the examiner: one question, then follow-ups on the weakest part of your answer, in exam mode no hints and feedback only at the end, in practice mode feedback after every question. Speak through your app's dictation, or let `oral.py listen` record and transcribe on your machine and measure pace, filler words and pauses. You get `oral_report.md` with marks for accuracy, depth and clarity. |
+| "Mock oral exam on lecture 5, I will answer by voice" | An examiner with follow-up questions, in exam or practice mode. See [Oral Exam](#-oral-exam). |
 | "My exam is in 90 minutes" | One page in four zones: **memorise now**, **glance at**, **last check**, and **let go**: the topics you are told to stop worrying about. |
 | "Roast me" / "Be strict" / "Be gentle" | Six tutor voices: strict professor, roasting senior, gentle TA, Socrates, hype coach, confused classmate. The facts and page citations stay the same. |
 | "Dark theme" / "Add mnemonics" | `--theme dark` or `pastel` for the cheatsheet, and memory hooks for the lists that will not stay in your head. |
+
+## 🎤 Oral Exam
+
+<div align="center">
+<img src="docs/img/oral_en.png" alt="Left: the examiner asks about the comparison-sort lower bound, follows up, and refuses a hint. Right: the report with marks for accuracy, depth and clarity" width="900">
+<br><sub>From a mock oral exam on MIT 6.006 lecture 5 in Claude Code. Lines are shortened and translated from the Chinese session; the marks are the ones the script recorded.</sub>
+</div>
+
+Say **"Mock oral exam on lecture 5, ten minutes, I will answer by voice."** The agent becomes the examiner. It asks one question, then follows up on the weakest part of your answer: "why does that hold?", "what breaks if we drop that assumption?"
+
+**Two modes.** Pick one at the start, or switch during the exam by saying "feedback after each question".
+
+| Mode | During the exam | For |
+|---|---|---|
+| **Exam** | No hints, no "correct" or "wrong". All feedback after the last question. | A rehearsal of the real thing |
+| **Practice** | After each question: the marks, the correct point, the page to reread. One hint if you ask, which caps the depth mark. | Learning while being examined |
+
+**Three ways to answer by voice.** None needs an API key, and your speech stays on your machine.
+
+| How | Install | Extra |
+|---|---|---|
+| Dictation in your app (the microphone button; macOS: Fn twice; Windows: Win+H) | Nothing | |
+| `oral.py listen`: records until you pause for three seconds, then transcribes locally | `pip install faster-whisper sounddevice` | Pace, filler words, long pauses |
+| A voice memo from your phone: `oral.py listen --file answer.m4a` | `pip install faster-whisper` | Pace, filler words, long pauses |
+
+**The report.** `oral_report.md` gives a grade, three marks from 0 to 4 for accuracy, depth and clarity, the examiner's note on every question, your delivery numbers, and the pages to reread. A script keeps the marks, and every question also lands in the mistake log.
+
+On an 11-second English recording the transcript was exact and took 4.8 seconds on a CPU. A real microphone and Chinese speech are not tested yet.
 
 ## 🚀 Get Started
 
@@ -145,7 +175,7 @@ Other agents that read `SKILL.md` skills: copy `skills/cram-anything` into that 
 <img src="docs/img/pipeline_en.png" alt="Materials, extract.py, your agent, build.py, outputs, with track.py feeding mistakes back" width="900">
 </div>
 
-The agent does the reading, the writing and the teaching. Four small scripts do the parts an agent should not be trusted with: tagging pages, counting pages, checking citations and keeping score.
+The agent does the reading, the writing and the teaching. Six small scripts do the parts an agent should not be trusted with: tagging pages, counting pages, checking citations and keeping score.
 
 <details>
 <summary><b>Every line is cited</b></summary>
@@ -213,6 +243,7 @@ The graded answers in the examples are simulated, to show the mistake log.
 - [x] Notes, mind map, study plan
 - [x] Grading, mistake log, re-drill
 - [x] Boss battle, panic mode, tutor personas, themes
+- [x] Mock oral exam with spoken answers
 - [ ] Past-paper mode: learn the question style from old exams
 - [ ] Figures on the cheatsheet, cropped from the slides
 - [ ] One-command install
